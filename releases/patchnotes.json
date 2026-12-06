@@ -1,0 +1,146 @@
+{
+  "schema_version": 1,
+  "releases": [
+    {
+      "channel": "community",
+      "version": "1.0.0",
+      "date": "2026-12-06",
+      "title_ru": "Community Patch #1 (CP1) — Стабильность, Сеть, Освещение и Локализация",
+      "summary_ru": "Первый публичный релиз технического клиентского патча «Сфера: Наследие» со 100% совместимостью с официальными серверами GameXP (Simarra и Giallar). Включает 26 математически верифицированных исправлений ошибок движка 2003 года без изменения оригинальных игровых архивов и античита CheckFiles.",
+      "items": [
+        {
+          "category": "localization",
+          "title_ru": "Чистые имена NPC без артефактов «//» и безопасная обработка кириллицы CP1251",
+          "player_desc_ru": "Исправлены сломанные фамилии мирных жителей и торговцев вида «Роксана //» на всех языках клиента, а также устранено чтение за границей таблицы символов при поиске русских подстрок в кодировке Windows-1251.",
+          "before_ru": "Над головами NPC отображалось «Роксана //», а русские буквы 0x80..0xFF индексировали память с отрицательным смещением.",
+          "after_ru": "Корректные имена и фамилии NPC на Live без модификации файлов на диске; безопасная беззнаковая индексация кириллицы.",
+          "rb_ids": [
+            "RB-003",
+            "RB-029"
+          ],
+          "module": "decomp/core/config.cpp, decomp/containers/Containers__Containers.cpp",
+          "va": "0x00401990, 0x004ED610",
+          "tech_desc_en": "Strips post-line-0 '// @AUTO-KEY-*' markers in-place in CConfig::load_file strictly for '_rnms*' paths (preserving line 0 '// noname' for _main.mbc) and casts char to unsigned char before g_AsciiLowerTable[256] lookup in find_matching_substring.",
+          "unicorn_verified": true
+        },
+        {
+          "category": "network",
+          "title_ru": "Устранены многоядерные гонки сетевой очереди и сброс Winsock при релоге",
+          "player_desc_ru": "Закрыта критическая гонка потоков при приёме пакетов в массовых сражениях на современных многоядерных процессорах, убраны ложные срабатывания «DATA CORRUPTION» и исправлена некорректная выгрузка сетевой подсистемы при переподключении к серверу.",
+          "before_ru": "Поток сокета публиковал индекс пакета до завершения копирования данных, вызывая битые пакеты и редкие вылеты.",
+          "after_ru": "Полная синхронизация кольцевого буфера приёма под критической секцией и чистый жизненный цикл сокетов при релоге.",
+          "rb_ids": [
+            "RB-009",
+            "RB-022",
+            "RB-033"
+          ],
+          "module": "decomp/net/INet.cpp, decomp/net/TCP_IP__ClientConnectMngr.cpp",
+          "va": "0x00431BA0, 0x004334B0, 0x00418CC0",
+          "tech_desc_en": "Holds reentrant g_DpRecvQueueCs across allocate_buffer() and slot memcpy, removes transient speculative overflow flag write, removes unbalanced WSACleanup() in tcp_ip_receiver_thread, closes socket on failed connect(), and guards pongReceived inside g_NetTcpPingStatsCs.",
+          "unicorn_verified": true
+        },
+        {
+          "category": "performance",
+          "title_ru": "Убраны микрофризы лога анимаций и утечка ~900 системных дескрипторов в час",
+          "player_desc_ru": "Подавлен покадровый спам предупреждений «DrawObjects: wrong animation» в файл sphere.log (полное соответствие майскому обновлению Live 2026), устранена утечка дескрипторов процессов фонового пинга каждые 4 секунды и лишнее копирование 19 КБ памяти логгера.",
+          "before_ru": "Постоянная запись на диск в людных зонах вызывала рывки кадра, а за 2 часа игры утекало более 1800 kernel handles.",
+          "after_ru": "Плавный фреймтайм без дискового спама, нулевая утечка дескрипторов ОС и мгновенная дедупликация предупреждений.",
+          "rb_ids": [
+            "RB-018",
+            "RB-023",
+            "RB-024"
+          ],
+          "module": "decomp/core/main__RenderPipeline.cpp, decomp/fx/NatureManager.cpp, decomp/containers/Containers__Sstr.cpp",
+          "va": "0x0047BCB0, 0x0047FC30, 0x0049B540",
+          "tech_desc_en": "Strips 4 per-frame log_warning_message calls in draw_objects while keeping animation clamping; closes processInfo.hThread & hObject and stops ping_monitor_thread on disconnect; checks freeIdx == 10 instead of exhausted idx == 10 in CWarningLogger::record_message.",
+          "unicorn_verified": true
+        },
+        {
+          "category": "graphics",
+          "title_ru": "Восстановлено многоисточниковое динамическое освещение 3D-объектов и матричная математика",
+          "player_desc_ru": "Исправлен баг 2003 года в расчёте битовой маски источников света: теперь модели персонажей, монстров и окружения освещаются именно теми факелами и заклинаниями, рядом с которыми они находятся. Также починено перемножение матриц 4x4 и коллизии травы/листвы.",
+          "before_ru": "При попадании объекта под свет источника #2 или #3 движок ошибочно включал для него источник #0.",
+          "after_ru": "Точная привязка битов динамического света к реальным источникам в сцене и корректная однородная координата матриц 4x4.",
+          "rb_ids": [
+            "RB-007",
+            "RB-013",
+            "RB-032"
+          ],
+          "module": "decomp/core/main__MathAndUtils.cpp, decomp/core/objparam__ParamMgr.cpp, decomp/core/DIB.cpp",
+          "va": "0x0044E7B0, 0x00482350, 0x00422D60",
+          "tech_desc_en": "Advances lightBit <<= 1 unconditionally per light index in cull_and_submit_scene_node; multiplies m23/m33 by rhs[15] instead of rhs[11] in matrix_multiply_4x4; zero-initializes maxCylBlend and hitPlane in CDynGreen::eval_collisions.",
+          "unicorn_verified": true
+        },
+        {
+          "category": "graphics",
+          "title_ru": "Исправлены спецэффекты (.sef), собственное свечение моделей эффектов и декали крови",
+          "player_desc_ru": "Устранена перезапись параметра собственного свечения (self-illumination) при чтении цвета эффекта, восстановлена случайная вариативность таймингов салютов и заклинаний, исправлен пропуск последнего шаблона эффекта в списке и некорректные координаты пятен крови.",
+          "before_ru": "Чтение RGBA цвета эффекта затирало соседнее поле свечения, а мёртвые частицы крови передавали мусор со стека.",
+          "after_ru": "Сохранённое свечение .sef-мешей, живой рандом пауз эффектов и отрисовка декалей строго по активным частицам.",
+          "rb_ids": [
+            "RB-016",
+            "RB-017",
+            "RB-027",
+            "RB-030",
+            "RB-031"
+          ],
+          "module": "decomp/fx/ParticleSystem__EffectMesh.cpp, decomp/fx/EffectManager__ScriptedEffect.cpp, decomp/fx/EffectManager__Core.cpp, decomp/fx/BloodEffect.cpp",
+          "va": "0x00485B60, 0x00429620, 0x00427E20, 0x00425C40, 0x0041A8E0",
+          "tech_desc_en": "Clamps 4 ints into uint8_t colorRgba[4] without clobbering selfIllumination (+0x30); parses workTimeRand/sleepTimeRand from token 1 and applies sleepTimeRand in render; traverses full g_FxTemplateListHead list safely; compacts active particles in BloodEffListener::on_effect_tick.",
+          "unicorn_verified": true
+        },
+        {
+          "category": "ui",
+          "title_ru": "Исправлены клики в окне чата и вылеты списков и всплывающих подсказок интерфейса",
+          "player_desc_ru": "Починена перепутанная координата X/Y при проверке нижней границы окна чата и гипертекста, устранены вылеты клиента при обращении к пустым спискам ListCtrl и чтении строк ToolTipCtrl.",
+          "before_ru": "Проверка нижней границы чата сравнивала X курсора с нижней границей Y, а пустой ListCtrl мог вызвать краш 0xC0000005.",
+          "after_ru": "Точная обработка кликов по чату и ссылкам на любых разрешениях и защита контролов интерфейса от выхода за границы.",
+          "rb_ids": [
+            "RB-008",
+            "RB-014",
+            "RB-020",
+            "RB-021"
+          ],
+          "module": "decomp/ui/Interface__HyperTextChatListControl.cpp, decomp/ui/Interface__HyperTextEditControl.cpp, decomp/ui/Interface__ToolTip.cpp, decomp/ui/Interface__ListCtrl.cpp",
+          "va": "0x004AB7F0, 0x004B6F60, 0x004CFD70, 0x004D0110, 0x004C0890",
+          "tech_desc_en": "Replaces curX > rectBottom typo with curY > rectBottom in HyperText controls; zero-inits ToolTipCtrl::lineHeight and fixes on_command(0xBBA) param1/param2 swap; returns 0 on OOB ListCtrl::on_command(0xE15) instead of jumping into 0xE18 *(int*)arg1 write.",
+          "unicorn_verified": true
+        },
+        {
+          "category": "stability",
+          "title_ru": "Защита виртуальной машины, файловых отображений, парсера и диагностики на Windows 10/11",
+          "player_desc_ru": "Устранены потенциальные вылеты при переполнении токенов конфигураций, ротации логов, ошибках отображения файлов в память, склейке буферов скриптовой ВМ и формировании отчёта о сбое через современный системный dbghelp.dll.",
+          "before_ru": "Длинный токен >1024 байт вешал клиент намертво, а сбой ротации лога вызывал аварийное закрытие MSVCR100.",
+          "after_ru": "Безопасная работа парсера, файлового маппинга и системных логов на современных Windows 10 и Windows 11.",
+          "rb_ids": [
+            "RB-006",
+            "RB-012",
+            "RB-015",
+            "RB-025",
+            "RB-026",
+            "RB-028"
+          ],
+          "module": "decomp/vm/Inter__VmOpcodes.cpp, decomp/core/Files__FileMap.cpp, decomp/core/Logs__Log.cpp, decomp/core/SimpleParser.cpp, decomp/ui/Interface__Window__CrashReport.cpp",
+          "va": "0x00438090, 0x004ED920, 0x004EC080, 0x004941C0, 0x0045AA30, 0x004D5BA0",
+          "tech_desc_en": "Fixes append_to_buffer proc->cfgTextBuf pointer load, checks CreateFileMappingA == NULL across FileMap and font/init mappers, prevents double _close/_close(-1) in Logs__Log, bounds SimpleParser token copy with guaranteed pointer advance, and sets SYMBOL_INFO.SizeOfStruct = 88.",
+          "unicorn_verified": true
+        }
+      ]
+    },
+    {
+      "channel": "content",
+      "version": "0.1.0-wip",
+      "date": "2026-12-06",
+      "title_ru": "Дневник разработки #1 — Архитектура Content Patch и нового сервера [WIP]",
+      "summary_ru": "Параллельно с развитием Live-совместимого Community Patch (CP1 и будущего CP2 с поддержкой широкоформатных мониторов и Borderless-окна) заложен полностью изолированный контур для будущего авторского сервера и контентного обновления.",
+      "items": [
+        {
+          "category": "content",
+          "title_ru": "Полная изоляция каналов: играйте на Live сейчас — тестируйте новый мир позже",
+          "player_desc_ru": "Контентный канал жёстко отделён от клиента для официальных серверов. Когда откроется альфа-тестирование нового сервера, лаунчер «Сфера: Наследие» загрузит файлы контента в отдельный профиль, сохранив ваш клиент для Simarra и Giallar в полной неприкосновенности.",
+          "rb_ids": []
+        }
+      ]
+    }
+  ]
+}
