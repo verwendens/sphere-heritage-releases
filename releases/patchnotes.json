@@ -3,6 +3,53 @@
   "releases": [
     {
       "channel": "community",
+      "version": "1.2.0",
+      "date": "2026-12-06",
+      "title_ru": "Community Patch v1.2.0 — Плавный ограничитель FPS/VSync, чёткий High-DPI (RB-035) и Лаунчер v1.1.0",
+      "summary_ru": "Завершающее обновление серии комфорта для современных ПК и мониторов 2K/4K на официальных серверах GameXP (Simarra и Giallar). Добавлен плавный фреймпейсинг рендера с поддержкой VSync без замедления физики, честная High-DPI-чёткость на Windows 10/11 с исправлением отступов чата (RB-035), а также обновлённая панель настроек в SphereLauncher v1.1.0.",
+      "items": [
+        {
+          "category": "performance",
+          "title_ru": "Плавный ограничитель FPS по частоте монитора и опциональный VSync (/fps, /vsync, /nofps)",
+          "player_desc_ru": "Оригинальный клиент 2003 года рендерил кадры без ограничений на каждой итерации главного цикла, раскручивая видеокарту до 500–1000+ FPS и вызывая нагрев, шум дросселей и рваный фреймтайм. Теперь рендер автоматически подстраивается под частоту вашего монитора (60–240 Гц, по умолчанию 144 FPS) или задаётся ключами /fps 60..300 и /vsync. Симуляция мира (192 Гц), сеть и отклик ввода остаются нетронутыми; для режима без лимита доступен ключ /nofps.",
+          "before_ru": "Неограниченный рендер в главном цикле нагружал видеокарту на 100% даже в меню входа и вызывал микрорывки.",
+          "after_ru": "Ровный бездрейфовый фреймпейсинг (Авто / 60 / 120 / 144 FPS / VSync) при нулевом влиянии на физику и пинг.",
+          "rb_ids": [],
+          "module": "decomp/core/main__CleanupAndFonts.cpp, decomp/render/dx9Render__CD3D9Device.cpp, decomp/core/matfilter.cpp",
+          "va": "0x0047D080, 0x004D9FD0",
+          "tech_desc_en": "SPHERE_CP_QOL_FPS_PACING: gates only render submission (run_frame_render_tick / pre-world present) via 0.1ms QPC tick accumulator sphere_cp_should_render_frame() without throttling the 52-tick simulation loop, network polling, or pump_main_win32_messages(); adds /fps <30..300>, /nofps, and /vsync -> D3DPRESENT_INTERVAL_ONE (verified by Unicorn x86 test_43).",
+          "unicorn_verified": true
+        },
+        {
+          "category": "ui",
+          "title_ru": "Чёткость на High-DPI (125%–200% Windows 10/11) и восстановление отступов ввода чата (RB-035)",
+          "player_desc_ru": "На мониторах с масштабированием Windows 125%–200% (ноутбуки FullHD, мониторы 2K и 4K) старый клиент запускался в виртуализированном разрешении с мыльным растягиванием DWM и сбоем автоопределения Borderless. Теперь клиент динамически включает DPI-осознанность (честные физические пиксели без замыливания), а также исправлена ошибка 2003 года в строке ввода чата (RB-035), из-за которой отступы visibleTextMargin игнорировались. Ключ отката: /nodpi.",
+          "before_ru": "На 125%–200% DPI интерфейс и 3D-картинка мылились через DWM, а текст в строке чата прилипал к рамке (RB-035).",
+          "after_ru": "Кристально чёткий рендер 1:1 в физических пикселях монитора и корректные отступы visibleTextMargin в чате.",
+          "rb_ids": [
+            "RB-035"
+          ],
+          "module": "decomp/core/main__CleanupAndFonts.cpp, decomp/core/main__AppInitAndInput.cpp, decomp/ui/Interface__HyperTextEditControl.cpp",
+          "va": "0x00464C10, 0x004B6440",
+          "tech_desc_en": "SPHERE_CP_QOL_UI_DPI: dynamically resolves and calls user32!SetProcessDPIAware before the first GetSystemMetrics(SM_CXSCREEN/SM_CYSCREEN) call (0 new static IAT imports, opt-out /nodpi) and fixes RB-035 in SphereUI::HyperTextEditControl::load_ui (0x004B6440) to query 'visibleTextMargin' instead of copy-pasted 'titleTextMargin' (verified by Unicorn x86 test_43).",
+          "unicorn_verified": true
+        },
+        {
+          "category": "ui",
+          "title_ru": "Панель графики и комфорта в SphereLauncher v1.1.0",
+          "player_desc_ru": "Все новые настройки патча теперь доступны прямо в окне SphereLauncher.exe без ручного ввода ключей командной строки: выбор режима экрана (Авто Borderless / Эксклюзивный / Принуд. Borderless), ограничитель FPS (Авто / 60 / 120 / 144 / VSync / Без лимита), переключатели Hor+ FOV и High-DPI. Настройки сохраняются автоматически в SphereLauncher.ini.",
+          "before_ru": "Для переключения режимов Borderless, FOV, FPS или DPI требовалось вручную прописывать ключи запуска.",
+          "after_ru": "Нативная панель настроек в SphereLauncher v1.1.0 (166 КБ, /MT, 0 внешних DLL) с автосохранением.",
+          "rb_ids": [],
+          "module": "launcher/launcher_defs.h, launcher/game_bridge.cpp, launcher/main.cpp",
+          "va": "N/A (native Win32 launcher)",
+          "tech_desc_en": "SphereLauncher v1.1.0: adds Win32 QoL controls (DisplayMode, FpsMode, WideFov, HighDpi) persisted in SphereLauncher.ini and assembled deterministically via SphereBridge::buildExtraLaunchArgs(), verified by headless --selftest and test_40.",
+          "unicorn_verified": true
+        }
+      ]
+    },
+    {
+      "channel": "community",
       "version": "1.1.0",
       "date": "2026-12-06",
       "title_ru": "Community Patch v1.1.0 — Широкий формат 16:9 / 21:9 (Hor+), Borderless Alt+Tab и Кэш миникарты",
