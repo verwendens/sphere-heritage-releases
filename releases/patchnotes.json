@@ -3,6 +3,51 @@
   "releases": [
     {
       "channel": "community",
+      "version": "1.1.0",
+      "date": "2026-12-06",
+      "title_ru": "Community Patch v1.1.0 — Широкий формат 16:9 / 21:9 (Hor+), Borderless Alt+Tab и Кэш миникарты",
+      "summary_ru": "Крупное обновление комфорта для современных мониторов и Windows 10/11 на официальных серверах GameXP (Simarra и Giallar). Включает честный широкоформатный 3D-обзор Hor+ с синхронизацией ников и полосок здоровья, оконный полноэкранный режим без рамок (мгновенный Alt+Tab) и кэширование буфера глубины миникарты подземелий — плюс все 26 багфиксов v1.0.0.",
+      "items": [
+        {
+          "category": "graphics",
+          "title_ru": "Честный широкоформатный 3D-обзор Hor+ для мониторов 16:10, 16:9 и 21:9",
+          "player_desc_ru": "В оригинальном клиенте 2003 года на экранах шире 4:3 камера резко обрезала обзор по вертикали (Vert-), приближая персонажа и срезая верх и низ экрана. Теперь на всех широких экранах сохраняется правильный вертикальный угол обзора и расширяется горизонтальный (Hor+), а таблички с именами, полоски здоровья и отсечение геометрии синхронизированы до пикселя. Квадратная миникарта 256×256 и режимы 4:3 остаются 1:1. Для сравнения или отката доступен ключ /nofov.",
+          "before_ru": "На 16:9 и 21:9 камера теряла до 33–45% вертикального обзора (эффект сильного приближения Vert-).",
+          "after_ru": "Полноценный широкий обзор Hor+ с точной проекцией имён NPC/игроков и без пропажи объектов по краям.",
+          "rb_ids": [],
+          "module": "decomp/core/main__SceneAndLighting.cpp",
+          "va": "0x0046BCE0",
+          "tech_desc_en": "SPHERE_CP_QOL_WIDESCREEN_FOV: preserves 4:3 baseline vertical half-FOV (tan(g_CameraFovX/2)*0.75) when aspect > 1.34f and widens horizontal fovX passed to CameraView::set_frustum so CCameraFrustum culling planes and project_point overhead name/HP projections match D3DXMatrixPerspectiveFovRH 1:1 (4:3/5:4 and 256x256 dungminimap unchanged; opt-out /nofov; verified by Unicorn x86 test_41).",
+          "unicorn_verified": true
+        },
+        {
+          "category": "ui",
+          "title_ru": "Оконный полноэкранный режим без рамок (Borderless Fullscreen) и мгновенный Alt+Tab",
+          "player_desc_ru": "При запуске в полноэкранном режиме на родном разрешении монитора (или с ключом /borderless) клиент больше не переключает видеорежим монитора и не теряет Direct3D9-устройство при сворачивании. Переключение по Alt+Tab в Discord, браузер или на второй монитор происходит мгновенно без чёрного экрана, подвисаний и перезагрузки текстур. Для классического режима доступен ключ /exclusive.",
+          "before_ru": "Каждый Alt+Tab в полноэкранном режиме вызывал чёрный экран на 2–4 секунды и сброс D3D9 (D3DERR_DEVICELOST).",
+          "after_ru": "Мгновенный Alt+Tab за 0 мс, плавная работа на многомониторных системах и энергосберегающий рендер в фоне.",
+          "rb_ids": [],
+          "module": "decomp/core/main__CleanupAndFonts.cpp, decomp/render/dx9Render__CD3D9Device.cpp, decomp/core/matfilter.cpp",
+          "va": "0x00459EB0, 0x004D9FD0, 0x0047CDE0",
+          "tech_desc_en": "SPHERE_CP_QOL_BORDERLESS: keeps WS_POPUP native-desktop window and g_AppWindowedMode=0 (preserving SphereOptions resolution list) while creating D3D9 HAL device with Windowed=TRUE + BackBuffer 0x0 and soft 100ms background pacing when inactive (force /borderless, opt-out /exclusive; Unicorn test_41).",
+          "unicorn_verified": true
+        },
+        {
+          "category": "performance",
+          "title_ru": "Кэшированный DepthStencil миникарты подземелий (ускорение в лабиринтах и катакомбах)",
+          "player_desc_ru": "Ранее для совместимости миникарты подземелий с современным сглаживанием MSAA буфер глубины 256×256 создавался и удалялся на видеокарте каждый кадр (60+ аллокаций GPU в секунду). Теперь буфер глубины кэшируется один раз и автоматически освобождается при сбросе устройства или выходе.",
+          "before_ru": "В подземельях и лабиринтах клиент создавал и уничтожал GPU-поверхность глубины 60+ раз в секунду.",
+          "after_ru": "Одна кэшированная поверхность 256×256 на весь сеанс с чистым освобождением при Device Reset и закрытии.",
+          "rb_ids": [],
+          "module": "decomp/core/main__RenderPipeline.cpp, decomp/containers/containers__BaseVect.cpp, decomp/render/dx9Render__CD3D9Device.cpp, decomp/ui/Interface__MinimapTexture.cpp",
+          "va": "0x0047C9C0, 0x004D9D40, 0x004DA660, 0x004C3AA0",
+          "tech_desc_en": "SPHERE_CP_QOL_MINIMAP_DS: caches the 256x256 D3DMULTISAMPLE_NONE DepthStencil surface across frames in render_world_frame (RB-001) and releases it via sphere_cp_release_minimap_ds() on device Reset, CD3D9Device::dtor, and CMinimapTexture::destroy_instance (verified by Unicorn x86 test_41).",
+          "unicorn_verified": true
+        }
+      ]
+    },
+    {
+      "channel": "community",
       "version": "1.0.0",
       "date": "2026-12-06",
       "title_ru": "Community Patch v1.0.0 — Стабильность, Сеть, Освещение и Локализация",
