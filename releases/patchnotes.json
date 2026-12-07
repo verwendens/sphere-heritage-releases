@@ -3,6 +3,39 @@
   "releases": [
     {
       "channel": "community",
+      "version": "1.3.1",
+      "date": "2026-12-07",
+      "title_ru": "Community Patch v1.3.1 — Исправление открытия окна «Графика: Наследие» и Лаунчер v1.2.1",
+      "summary_ru": "Оперативное исправление встроенного шаблона окна «Графика: Наследие» (кнопка «Доп. >>>» в настройках графики) под построчный парсер SphereUI CSimpleParser, а также исправление отображения кириллицы и добавление фирменной иконки в SphereLauncher v1.2.1.",
+      "items": [
+        {
+          "category": "ui",
+          "title_ru": "Исправлена ошибка Sprite::Load(cp_gfx_options.ui) при открытии «Доп. >>>» в настройках графики",
+          "player_desc_ru": "В v1.3.0 сжатые в одну строку определения спрайтов встроенного шаблона окна «Графика: Наследие» не принимались построчным парсером интерфейса SphereUI (ошибка Sprite::Load -> Name not specified). Шаблон переведён в строгий построчный формат с проверкой всех 16 спрайтов и 19 элементов управления реальным парсером CSimpleParser в Unicorn x86.",
+          "before_ru": "Нажатие «Доп. >>>» в игровом окне настроек графики завершалось ошибкой Sprite::Load(cp_gfx_options.ui).",
+          "after_ru": "Окно «Графика: Наследие» (FPS / VSync / Hor+ FOV / High-DPI) открывается чисто и мгновенно.",
+          "rb_ids": [],
+          "module": "decomp/ui/Interface__SphereOptions.cpp",
+          "va": "0x004CC260",
+          "tech_desc_en": "Formats every block, brace, and key/value of in-memory kCpGfxOptionsUiTemplate onto separate CRLF lines required by CSimpleParser::split_lines()/find_key(), locked by real compiled CSimpleParser Unicorn test in test_44 (16/16 sprites, 19/19 controls, 4/4 SpinButtons).",
+          "unicorn_verified": true
+        },
+        {
+          "category": "ui",
+          "title_ru": "SphereLauncher v1.2.1 — Чёткая кириллица и фирменная иконка «Сфера: Наследие»",
+          "player_desc_ru": "Исправлена кодировка русских надписей в интерфейсе лаунчера (UTF-8 BOM для MSVC 2010 + автотест кириллических строк) и добавлена многоразмерная иконка 16–256 px в стиле золотой Сферы для Проводника, панели задач и заголовка окна.",
+          "before_ru": "Кириллица в интерфейсе лаунчера отображалась кракозябрами, а у файла не было иконки.",
+          "after_ru": "Безупречная кириллица UTF-16LE и чёткая иконка «Сфера: Наследие» на всех DPI.",
+          "rb_ids": [],
+          "module": "launcher/SphereLauncher.ico, launcher/SphereLauncher.rc, launcher/main.cpp, launcher/game_bridge.cpp",
+          "va": "N/A (native Win32 launcher)",
+          "tech_desc_en": "Adds UTF-8 BOM to launcher/*.{h,cpp} for MSVC v100 wide literals, enforces BOM + RT_GROUP_ICON in launcher_builder.py, embeds multi-res 16..256px SphereLauncher.ico, and verifies UTF-16LE Cyrillic in --selftest.",
+          "unicorn_verified": true
+        }
+      ]
+    },
+    {
+      "channel": "community",
       "version": "1.3.0",
       "date": "2026-12-07",
       "title_ru": "Community Patch v1.3.0 — Единые настройки графики в игре (config.cfg), исправление RB-037 и Лаунчер v1.2.0",
