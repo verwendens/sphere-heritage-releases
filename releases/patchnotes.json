@@ -3,6 +3,53 @@
   "releases": [
     {
       "channel": "community",
+      "version": "1.5.0",
+      "date": "2026-12-07",
+      "title_ru": "Community Patch v1.5.0 — Анизотропия до 16x, тихий Alt+Tab и исправление захвата мыши (RB-038)",
+      "summary_ru": "Бережная полировка собственного движка D3D9, звука и ввода: исправлен сброс анизотропной фильтрации ландшафта после 2D-прохода UI_SCALE и добавлен выбор аппаратной анизотропии до 16x без перезапуска, добавлено автоматическое приглушение музыки и звуков при сворачивании (Alt+Tab), исправлен ретейловый баг 2003 года с потерей захвата мыши после Alt+Tab (RB-038) и добавлено удержание курсора внутри окна на мультимониторах — всё прямо в расширенном 8-строчном окне «Графика: Наследие».",
+      "items": [
+        {
+          "category": "graphics",
+          "title_ru": "Аппаратная анизотропная фильтрация до 16x и восстановление 3D-семплера после 2D UI",
+          "player_desc_ru": "В v1.4.0 выход из масштабированного 2D-прохода возвращал на 0-й канал фильтрацию LINEAR вместо ретейловой ANISOTROPIC, размывая текстуры земли под углом. Теперь после 2D-прохода всегда восстанавливается родной режим фильтрации движка, а аппаратная анизотропия расширяется с зашитых в 2003 году 4x до 16x (с автоматическим ограничением по возможностям видеокарты). Доступна на лету без рестарта («Графика: Наследие» -> «Анизотропия», config.cfg CP_ANISO, откат к ретейлу /noaniso).",
+          "before_ru": "В 2003 клиенте анизотропия была ограничена 4x, а в v1.4.0 при активном UI_SCALE сбрасывалась до LINEAR.",
+          "after_ru": "Ландшафт, дороги и замковые текстуры остаются кристально чёткими под острыми углами вплоть до 16x AF, переключение мгновенное.",
+          "rb_ids": [],
+          "module": "decomp/render/dx9Render__CD3D9Device.cpp, decomp/core/main__MathAndUtils.cpp, decomp/ui/Interface__SphereOptions.cpp",
+          "va": "0x004D8540",
+          "tech_desc_en": "SPHERE_CP_QOL_ANISOTROPY: fixes D3D-17 (sphere_cp_set_ui_scale_pass(0) restores g_D3dSampMagFilter and g_D3dSampMinFilter instead of hardcoded D3DTEXF_LINEAR), resolves CP_ANISO (Auto->16x clamped by D3DCAPS9::MaxAnisotropy, 1x/4x/8x/16x, /noaniso -> retail 4x) in CD3D9Device::setup_sampler_defaults, and applies live across stages 0..3 with zero restart (proven in Unicorn test_46).",
+          "unicorn_verified": true
+        },
+        {
+          "category": "ui",
+          "title_ru": "Приглушение музыки и звуков при сворачивании окна (Alt+Tab)",
+          "player_desc_ru": "При переключении в другое окно (Alt+Tab в режиме без рамки или в окне) музыка и звуковые эффекты игры автоматически приглушаются, а при возврате в «Сферу» мгновенно восстанавливаются на прежний уровень. Перед выходом из игры или открытием настроек звука исходная громкость гарантированно возвращается, поэтому ноль никогда не запишется в config.cfg. Переключается на лету («Тихо в фоне», CP_BG_MUTE, отключение /nobgmute).",
+          "before_ru": "В режиме без рамки при Alt+Tab ветер, бой и музыка продолжали играть на полной громкости поверх других программ.",
+          "after_ru": "Игра автоматически затихает на фоне и мгновенно возвращает звук при возврате фокуса.",
+          "rb_ids": [],
+          "module": "decomp/core/main__MathAndUtils.cpp, decomp/core/main__ResourcesAndChars.cpp, decomp/core/main__CleanupAndFonts.cpp, decomp/ui/Interface__SlotCtrl.cpp",
+          "va": "0x00462600, 0x00459660, 0x004CA2E0",
+          "tech_desc_en": "SPHERE_CP_QOL_BG_MUTE: hooks WM_ACTIVATEAPP to save SI_GetStreamVolume() and CSoundManager percent on focus loss and mute both streams/SFX, restoring exact levels on focus return, before cleanup_and_exit(), and before configure_sound_options(1) (proven in Unicorn test_46).",
+          "unicorn_verified": true
+        },
+        {
+          "category": "ui",
+          "title_ru": "Исправление потери захвата мыши после Alt+Tab (RB-038) и удержание курсора на мультимониторах",
+          "player_desc_ru": "Исправлен подлинный баг 2003 года в CHardwareCursor::set_clipping: при потере фокуса Windows снимала захват курсора, но клиент оставлял внутренний флаг clipped = 1, из-за чего после возврата по Alt+Tab курсор в 3D-режиме больше не фиксировался по центру экрана. Дополнительно добавлено бережное удержание курсора в пределах игрового окна на системах с двумя и более мониторами («Захват мыши»: Выкл / Полный / Всегда, CP_CLIP_CURSOR, отключение /noclipcursor) с мгновенным освобождением при Alt+Tab и выходе.",
+          "before_ru": "После Alt+Tab в 3D-режиме захват курсора ломался, а в режиме без рамки курсор легко улетал на второй монитор.",
+          "after_ru": "3D-захват корректно восстанавливается после каждого Alt+Tab, а на мультимониторах курсор надёжно держится в пределах окна игры.",
+          "rb_ids": [
+            "RB-038"
+          ],
+          "module": "decomp/render/dx9Render__Cursor.cpp, decomp/core/main__ResourcesAndChars.cpp, decomp/core/main__MathAndUtils.cpp",
+          "va": "0x004D7B30",
+          "tech_desc_en": "SPHERE_CP1_FIX_RB038 & SPHERE_CP_QOL_CURSOR_CLIP: prevents CHardwareCursor::set_clipping from latching clipped=1 while !g_MainWindowActive, clears ClipCursor(NULL) and cached clipped=0 on WM_ACTIVATEAPP(0)/deactivate/exit, re-syncs active cursor clipping on WM_ACTIVATEAPP(1), and supports 3-state client-rect confinement (0=Off, 1=Borderless/FS, 2=Always; proven in Unicorn test_46).",
+          "unicorn_verified": true
+        }
+      ]
+    },
+    {
+      "channel": "community",
       "version": "1.4.0",
       "date": "2026-12-07",
       "title_ru": "Community Patch v1.4.0 — Нативное масштабирование 2D-интерфейса (HiDPI) и Лаунчер v1.3.0",
