@@ -3,6 +3,53 @@
   "releases": [
     {
       "channel": "community",
+      "version": "1.3.0",
+      "date": "2026-12-07",
+      "title_ru": "Community Patch v1.3.0 — Единые настройки графики в игре (config.cfg), исправление RB-037 и Лаунчер v1.2.0",
+      "summary_ru": "Полное объединение графических настроек между игровым меню, SphereLauncher v1.2.0 и прямым запуском через GameXP на основе единого файла config.cfg. Добавлен 3-режимный выбор экрана прямо в игре (Оконный / Без рамки / Полный экран), встроенное окно «Графика: Наследие» (живое переключение FPS и Hor+ FOV, VSync, High-DPI), выбор разрешения экрана в лаунчере (включая 2880×1800 HiDPI) и исправление ошибки перезапуска RB-037.",
+      "items": [
+        {
+          "category": "ui",
+          "title_ru": "Встроенные настройки графики и комфорта прямо в игре («Доп. >>>» в меню графики)",
+          "player_desc_ru": "Все функции Community Patch теперь настраиваются прямо из игрового окна «Настройки графики» без необходимости выходить в лаунчер или редактировать файлы вручную. Выбор режима экрана расширен до трёх режимов (Оконный / Без рамки / Полный экран), а кнопка «Доп. >>>» открывает родное окно «Графика: Наследие» с живым переключением лимита FPS и Hor+ FOV без перезапуска, а также переключателями VSync и High-DPI. Все оригинальные .ui-файлы на диске остаются нетронутыми (CheckFiles 5,031/5,031).",
+          "before_ru": "Настройки Borderless, FPS, VSync, Hor+ FOV и High-DPI задавались только через ключи запуска или лаунчер и конфликтовали с меню игры.",
+          "after_ru": "Полный контроль графики и QoL прямо в игровом меню с живым предпросмотром FPS/FOV и единым сохранением в config.cfg.",
+          "rb_ids": [],
+          "module": "decomp/ui/Interface__SphereOptions.cpp, decomp/core/main__CleanupAndFonts.cpp, decomp/core/main__AppInitAndInput.cpp, decomp/core/main__SceneAndLighting.cpp",
+          "va": "0x004CB770, 0x004CB930, 0x004CC260",
+          "tech_desc_en": "SPHERE_CP_QOL_IN_GAME_SETTINGS: establishes config.cfg as unified SSOT (CLI > config.cfg > Default) for CP_BORDERLESS, CP_FPS_CAP, VERTSYNC, CP_WIDE_FOV, CP_HIGH_DPI; upgrades gfx_options spinner 0x22 to 3 modes (Windowed/Borderless/Exclusive), guarantees desktop 32-bit mode in enumerate_d3d_video_modes, and registers an in-memory CSimpleParser 'cp_gfx_options' SphereUI dialog with 0 disk asset edits (Unicorn test_44).",
+          "unicorn_verified": true
+        },
+        {
+          "category": "stability",
+          "title_ru": "Исправлен перезапуск клиента при смене разрешения и режима экрана (RB-037)",
+          "player_desc_ru": "В оригинальном клиенте 2003 года смена разрешения в меню графики вообще не запускала перезагрузку из-за сравнения неиспользуемой переменной, а при смене оконного режима клиент пытался запустить несуществующий «sphere.exe» без параметров, теряя сессию GameXP (/gamexp_sid). Теперь клиент корректно определяет любые изменения разрешения, режима экрана, VSync или High-DPI и перезапускает текущий исполняемый файл с сохранением токена авторизации GameXP.",
+          "before_ru": "Смена разрешения в игре не применялась до ручного перезапуска, а смена режима экрана ломала перезапуск под GameXP.",
+          "after_ru": "Надёжный автоперезапуск текущего клиента через CreateProcessA с полным сохранением /gamexp_sid и /login.",
+          "rb_ids": [
+            "RB-037"
+          ],
+          "module": "decomp/ui/Interface__SphereOptions.cpp, decomp/core/main__CleanupAndFonts.cpp",
+          "va": "0x004CD02F, 0x004597E0",
+          "tech_desc_en": "SPHERE_CP1_FIX_RB037: compares actual modeIdx OPT_I32(4864) != OPT_I32(1052) plus display-mode, Borderless, VSync, and High-DPI changes in toggle_graphics_options_dialog(0); resolves current binary via GetModuleFileNameA, strips stale one-shot CLI overrides while preserving /gamexp_sid and /login, and relaunches via CreateProcessA in cleanup_and_exit() (verified by Unicorn x86 test_44).",
+          "unicorn_verified": true
+        },
+        {
+          "category": "ui",
+          "title_ru": "SphereLauncher v1.2.0 — Выбор физического разрешения (2K/4K/HiDPI) и синхронизация с config.cfg",
+          "player_desc_ru": "Лаунчер теперь DPI-осознанный и видит реальные физические разрешения монитора (например, 2880×1800, 2560×1440, 3840×2160), добавлен выпадающий список «Разрешение» с режимом «По рабочему столу», а все настройки графики двусторонне синхронизируются с файлом config.cfg. Изменения в лаунчере сразу видны в игре и работают даже при запуске через мост GameXP, а изменения в игре автоматически подхватываются лаунчером.",
+          "before_ru": "Настройки лаунчера хранились отдельно в SphereLauncher.ini, не позволяли выбрать разрешение и пропадали при запуске через GameXP.",
+          "after_ru": "Единый config.cfg без конфликтов, DPI-aware список физических разрешений и двусторонняя синхронизация с игровым меню.",
+          "rb_ids": [],
+          "module": "launcher/launcher_defs.h, launcher/game_bridge.cpp, launcher/main.cpp",
+          "va": "N/A (native Win32 launcher)",
+          "tech_desc_en": "SphereLauncher v1.2.0: enables dynamic SetProcessDPIAware(), enumerates physical 32-bit modes via EnumDisplaySettingsW, adds IDC_CMB_RESOLUTION and bidirectional readGraphicsConfig/writeGraphicsConfig for config.cfg, and launches with clean CLI arguments (verified by --selftest round-trip and test_40).",
+          "unicorn_verified": true
+        }
+      ]
+    },
+    {
+      "channel": "community",
       "version": "1.2.0",
       "date": "2026-12-06",
       "title_ru": "Community Patch v1.2.0 — Плавный ограничитель FPS/VSync, чёткий High-DPI (RB-035) и Лаунчер v1.1.0",
