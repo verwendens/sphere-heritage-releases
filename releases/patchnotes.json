@@ -3,6 +3,86 @@
   "releases": [
     {
       "channel": "community",
+      "version": "1.7.0",
+      "date": "2026-12-10",
+      "title_ru": "Community Patch v1.7.0 & Лаунчер v1.5.0 — Надёжный запуск на Windows 11 без лишних установщиков, 8 новых фиксов движка (RB-043, RB-053, RB-079..084) и Launch Doctor",
+      "summary_ru": "Крупное обновление надёжности запуска на чистой Windows 10/11 (по живому баг-репорту): убран жёсткий импорт d3dx9_43.dll (теперь клиент автоматически подхватывает d3dx9_43 -> 42 -> 30 -> 26, включая уже лежащую в папке GameXP d3dx9_26.dll!), добавлена таблица релокаций .reloc (/DYNAMICBASE) для совместимости с Windows 11 Exploit Protection / Mandatory ASLR, исправлены 8 подтверждённых багов 2003 года (швы нормалей ландшафта RB-043, потеря буквы при переносе в RichEditCtrl RB-053, «Found ZERO video modes!» на ноутбуках RB-079, D3D9On12/WDDM 3.x и туман RB-080, порча кучи при отсутствии текстур RB-081, переполнение длинных путей и UAC RB-082, звук без аудиоустройства RB-083 и защита _localtime64 RB-084), а SphereLauncher v1.5.0 получил PE32 x86 Pre-Flight, 4-секундный Launch Doctor и атомарную пакетную запись config.cfg.",
+      "items": [
+        {
+          "category": "stability",
+          "title_ru": "Запуск на чистой Windows 11 без d3dx9_43.dll, поддержка Mandatory ASLR (.reloc) и фикс длинных путей",
+          "player_desc_ru": "На чистой Windows 11 x64 предыдущие сборки могли молча закрываться ещё до окна игры: Windows искала отсутствующую d3dx9_43.dll (код 0xC0000135), а строгий Mandatory ASLR отклонял исполняемый файл без таблицы .reloc (0xC0000018). Теперь sphereclient_cp.exe динамически загружает доступную 32-битную библиотеку DirectX (d3dx9_43 -> 42 -> 30 -> 26, работая прямо из коробки с d3dx9_26.dll из папки GameXP!), собран с полноценной таблицей .reloc (/DYNAMICBASE), передаёт чистые аргументы lpCmd без переполнения буфера командной строки и не подхватывает случайно оставленный битый локальный d3d9.dll. Также в каноническом 1:1 коде Files.cpp исправлено усечение длины пути до знакового char на путях длиной 128–255 байт.",
+          "before_ru": "На чистой Windows 11 без DirectX June 2010 или при включённом Mandatory ASLR клиент молча не запускался без какого-либо окна ошибки.",
+          "after_ru": "Клиент стабильно запускается на Windows 10/11 с уже установленной GameXP d3dx9_26.dll и включённым Exploit Protection, а при полном отсутствии DLL показывает понятное сообщение на русском.",
+          "rb_ids": [],
+          "module": "decomp/render/dx9Render__DXErr.cpp, decomp/_winmain.cpp, decomp/core/Files.cpp, tools/build_engine/fast_build.py",
+          "va": "0x0042ECB0, 0x0042EEE0",
+          "tech_desc_en": "SPHERE_CP_QOL_D3DX9_FALLBACK + /DYNAMICBASE /FIXED:NO + L0-FILES-001: removes static d3dx9_43.dll IAT from sphereclient_cp.exe via dynamic 9-export D3DX9 thunk loader (d3dx9_43 -> 42 -> 30 -> 26, opt-out /nod3dxfallback), emits full .reloc table at preferred ImageBase 0x400000, fixes WinMain lpCmd & stray local d3d9.dll preload, and restores 1:1 size_t strlen in Files.cpp (verified by pefile + Unicorn test_78).",
+          "unicorn_verified": true
+        },
+        {
+          "category": "graphics",
+          "title_ru": "Устранение ложных швов освещения на стыках 100×100 м патчей ландшафта (RB-043) и Win11 D3D9/видеорежимы (RB-079, RB-080)",
+          "player_desc_ru": "Исправлен классический баг расчёта нормалей ландшафта 2003 года (RB-043): на границах секторов 100×100 м движок сравнивал координаты вершин вместо их нормалей, создавая заметные тёмные полосы освещения на стыках. Также решены два критических сбоя инициализации Direct3D 9 на Windows 11: убран аварийный выход «Found ZERO video modes!» в оконном режиме на ноутбуках и при DEPTH=16 (RB-079), добавлен формат D3DFMT_X8R8G8B8, исправлен AdapterFormat для Z-буфера на D3D9On12/WDDM 3.x, добавлен безопасный оконный fallback при отказе эксклюзивного полноэкранного режима, исправлена терминация длинных имён видеокарт и передача float-параметров тумана (RB-080).",
+          "before_ru": "На стыках секторов земли появлялись швы освещения, а на ряде ноутбуков и драйверов Win11 клиент падал с «Found ZERO video modes!» или «CreateDevice ERROR».",
+          "after_ru": "Стыки ландшафта сглаживаются корректно по нормалям, а инициализация D3D9 устойчиво работает на современных экранах, ноутбуках и драйверах WDDM 3.x.",
+          "rb_ids": [
+            "RB-043",
+            "RB-079",
+            "RB-080"
+          ],
+          "module": "decomp/core/main__TerrainAndMesh.cpp, decomp/ui/Interface__SphereOptions.cpp, decomp/render/dx9Render__CD3D9Device.cpp",
+          "va": "0x0045B690, 0x004CB770, 0x004D8350, 0x004D8480, 0x004D9950, 0x004D9FD0",
+          "tech_desc_en": "SPHERE_CP1_FIX_RB043, RB079, RB080: dots vertex normals (+12/+16/+20) across 100m terrain seams; adds 32-bit fallback mode in enumerate_d3d_video_modes(windowedOnly) and DEPTH=16->32 promotion; prepends D3DFMT_X8R8G8B8, normalizes CheckDeviceFormat AdapterFormat, deduplicates CreateDevice retries with windowed fallback, NUL-terminates descBuf[31], and passes IEEE-754 80.0f/150.0f fog bits (proven in Unicorn test_78).",
+          "unicorn_verified": true
+        },
+        {
+          "category": "ui",
+          "title_ru": "Исправление потери символов при переносе текста в RichEditCtrl (RB-053)",
+          "player_desc_ru": "В многострочных текстовых полях (RichEditCtrl) движок 2003 года при автоматическом переносе строки сбрасывал буфер новой строки, не добавляя в неё символ, вызвавший перенос — на каждой границе переноса тихо пропадала одна буква, а пустая строка после завершающего переноса \\n терялась. Теперь все символы и пустые строки сохраняются полностью.",
+          "before_ru": "При автопереносе текста в RichEditCtrl пропадал один символ на стыке каждой строки.",
+          "after_ru": "Текст переносится целиком без потери букв и завершающих переводов строк.",
+          "rb_ids": [
+            "RB-053"
+          ],
+          "module": "decomp/ui/Interface__RichEditCtrl.cpp",
+          "va": "0x004C60B0",
+          "tech_desc_en": "SPHERE_CP1_FIX_RB053: RichEditCtrl::set_text retains wrap-triggering ch != '\\n' at the start of the newly wrapped line and pushes a trailing empty line when input ends with '\\n' (proven in Unicorn test_78).",
+          "unicorn_verified": true
+        },
+        {
+          "category": "stability",
+          "title_ru": "Защита холодного старта: отсутствие текстур (RB-081), UAC / курсор / cmdline (RB-082), звук без аудиоустройства (RB-083) и системные часы (RB-084)",
+          "player_desc_ru": "Закрыты четыре скрытых источника тихих вылетов на старте клиента: защита от порчи заголовка кучи 0xC0000374 при запуске из неверной рабочей папки без текстур (RB-081); ограничение длины буфера командной строки, исправленный MessageBoxA, нефатальная деградация разделяемой памяти SphereDebug при запуске под разными уровнями UAC и fallback CSoftwareCursor на DISCL_NONEXCLUSIVE (RB-082); защита 3D-слушателя и проигрывания звуков на ПК без активного аудиоустройства + полное обнуление буфера музыкальных паттернов (RB-083); проверка _localtime64 на NULL во всех 13 точках логирования (RB-084).",
+          "before_ru": "Отключённое аудиоустройство, запуск с UAC, программный курсор в RDP/оверлее или сбойная системная дата могли ронять клиент до появления меню.",
+          "after_ru": "Клиент устойчиво переживает отсутствие звука, UAC-границы и программный курсор, а при неверной папке текстур выводит понятную ошибку вместо порчи памяти.",
+          "rb_ids": [
+            "RB-081",
+            "RB-082",
+            "RB-083",
+            "RB-084"
+          ],
+          "module": "decomp/core/texturesset.cpp, decomp/core/matfilter.cpp, decomp/vm/Inter__VmEngine.cpp, decomp/core/main__AppInitAndInput.cpp, decomp/render/dx9Render__Cursor.cpp, decomp/sound/Sound*.cpp, decomp/core/ErrorLog.cpp",
+          "va": "0x0049A170, 0x0047D7B0, 0x00464C10, 0x004D8010, 0x00497F40, 0x00498490, 0x0042E3B0",
+          "tech_desc_en": "SPHERE_CP1_FIX_RB081..RB084: guards bind_textures against g_TexSetTotalCount<=0 before lru[-1] write; clamps g_AppCmdLineBuf/String1, fixes MessageBoxA(NULL, ..., MB_ICONERROR), makes SphereDebug UAC failure non-fatal, adds DISCL_NONEXCLUSIVE fallback in CSoftwareCursor::activate; guards SoundManager NULL listener/instance, fixes SoundPattern::allocate_variant memset*4 and FindClose; guards all 13 _localtime64 sites (proven in Unicorn test_78).",
+          "unicorn_verified": true
+        },
+        {
+          "category": "qol",
+          "title_ru": "SphereLauncher v1.5.0: PE32 x86 Pre-Flight, 4-секундный Launch Doctor, атомарный config.cfg и настройки v1.6.0",
+          "player_desc_ru": "Лаунчер переработан модульно и стал полноценным «доктором запуска»: проверяет реальную 32-битную архитектуру (x86 vs ошибочно подложенные 64-битные DLL!) всех библиотек DirectX/VC++ и права записи в папку игры; отслеживает запущенный клиент первые 4 секунды и при мгновенном вылете расшифровывает код Windows (0xC0000135 / 0xC000007B / 0xC0000018 / 0xC0000005 / Win32 740 UAC / 225 Defender) и читает русский Error.log (CP1251). Также запись config.cfg переведена на единый атомарный проход, добавлены настройки Unicode-буфера, плавного колеса, кнопка «Сбросить позицию окна», сохранение нестандартных разрешений, перенос настроек в %LOCALAPPDATA% при read-only папке и выгрузка диагностики в .txt.",
+          "before_ru": "Если клиент закрывался через полсекунды (из-за 64-битной DLL, Defender или UAC), лаунчер писал «Клиент запущен!» и ничего не сообщал.",
+          "after_ru": "Лаунчер заранее предупреждает о 64-битных DLL и правах записи, ловит ранний краш с точной расшифровкой причины и позволяет сохранить отчёт в файл.",
+          "rb_ids": [],
+          "module": "launcher/{main,ui_theme,game_bridge,preflight_diag,net_updater}.cpp, tools/release_engine/launcher_builder.py",
+          "va": "N/A (Native Win32/C++ /MT Launcher v1.5.0)",
+          "tech_desc_en": "SphereLauncher v1.5.0: 5 modular TUs (all <= 1,164L, single UTF-8 BOM, /MT, 0 external CRT DLLs), zero-dep PE32 x86/x64 inspector, gameDirWritable probe, SHA-256 mtime cache, 4s child monitor (WM_APP_CHILD_EARLY_EXIT + CP1251 Error.log decoder), atomic batch setSphereCfgKeys, CP_CLIPBOARD / CP_SMOOTH_WHEEL / resetSavedWindowPosition UI, WinHTTP AUTOMATIC_PROXY + OS TLS 1.2/1.3 + mid-stream error checks, --cleanup-old <pid>, path-bounded sanitizer, and expanded --selftest (locked in test_78).",
+          "unicorn_verified": true
+        }
+      ]
+    },
+    {
+      "channel": "community",
       "version": "1.6.0",
       "date": "2026-12-07",
       "title_ru": "Community Patch v1.6.0 & Лаунчер v1.4.0 — Фикс залипания Alt+Tab, буфера обмена, сетевого выхода (RB-039..042), кириллический Ctrl+V и плавное колесо",
