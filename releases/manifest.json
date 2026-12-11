@@ -2,15 +2,15 @@
   "schema_version": 1,
   "project_id": "sphere-community-patch",
   "brand": "Sphere: Heritage",
-  "generated_at": "2026-12-10T15:34:10Z",
+  "generated_at": "2026-12-11T16:15:24Z",
   "launcher": {
     "version": "1.5.0",
     "filename": "SphereLauncher.exe",
     "size_bytes": 331776,
-    "sha256": "719460283646f9821c3cf1616f10803c51254387b7002576bf5d4345d21e093c",
+    "sha256": "4dfc9786e0dc414c934252c4d8a3ca758b9a4ca347c8526796167e4a7cd6c47d",
     "urls": [
-      "https://github.com/verwendens/sphere-heritage-releases/releases/download/v1.7.0/SphereLauncher.exe",
-      "https://sphere-community-patch.web.app/releases/v1.7.0/SphereLauncher.exe"
+      "https://github.com/verwendens/sphere-heritage-releases/releases/download/v1.8.0/SphereLauncher.exe",
+      "https://sphere-community-patch.web.app/releases/v1.8.0/SphereLauncher.exe"
     ]
   },
   "channels": {
@@ -19,13 +19,13 @@
       "live_compatible": true,
       "install_mode": "side_by_side",
       "client_binary": {
-        "version": "1.7.0",
+        "version": "1.8.0",
         "filename": "sphereclient_cp.exe",
-        "size_bytes": 1897472,
-        "sha256": "82a6c002f3d32c4b50460385ed1a9dfeca99c5ded6ffc5eda92765e6d12c0d5e",
+        "size_bytes": 1899008,
+        "sha256": "025a52eff7d5adb83fc9e43612e97f0294b6ca94bf333db09bab9cc6c2db7476",
         "urls": [
-          "https://github.com/verwendens/sphere-heritage-releases/releases/download/v1.7.0/sphereclient_cp.exe",
-          "https://sphere-community-patch.web.app/releases/v1.7.0/sphereclient_cp.exe"
+          "https://github.com/verwendens/sphere-heritage-releases/releases/download/v1.8.0/sphereclient_cp.exe",
+          "https://sphere-community-patch.web.app/releases/v1.8.0/sphereclient_cp.exe"
         ]
       }
     },
