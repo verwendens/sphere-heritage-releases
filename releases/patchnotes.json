@@ -3,6 +3,56 @@
   "releases": [
     {
       "channel": "community",
+      "version": "1.9.0",
+      "date": "2026-12-12",
+      "title_ru": "8 исправлений стабильности конфигураций, музыки и систем частиц",
+      "summary_ru": "Очередной выпуск исправлений движка 2003 года: защищено чтение файлов настроек и скриптов эффектов от повреждений памяти и утечек дескрипторов, исправлено переключение игровой музыки без утечек и двойного воспроизведения, а шлейфы боевых заклинаний теперь летят по реальной траектории.",
+      "items": [
+        {
+          "category": "stability",
+          "title_ru": "Защита чтения конфигураций, парсера скриптов и подсчёта контрольных сумм",
+          "player_desc_ru": "Устранены ошибки чтения служебных файлов: сбой чтения конфигурации больше не портит память клиента, в многострочных текстовых значениях не появляются случайные мусорные символы, парсер эффектов корректно обрабатывает отсутствующие файлы и обрывы строк, а при ошибках проверки файлов больше не утекают системные дескрипторы.",
+          "rb_ids": [
+            "RB-152",
+            "RB-153",
+            "RB-154",
+            "RB-156"
+          ],
+          "module": "decomp/core/{config,SimpleParser}.cpp, decomp/vm/Inter__VmRuntime.cpp",
+          "va": "0x00401990, 0x004017D0, 0x00436280, 0x00493CC0, 0x004949B0",
+          "tech_desc_en": "SPHERE_CP1_FIX_RB152..RB154, RB156: CConfig::load_file guards _read() < 0 against Size=0xFFFFFFFF / Src[-1] .bss underflow and bounds filename copy to 255B + NUL; parse_quoted_cfg_string advances outBuf/remaining only when ch != '\\n' and guards remaining <= 0; compute_file_checksum checks filelength(fd) < 0 and closes fd on both read() == -1 exits (CheckFiles.cpp RB-011 untouched); CSimpleParser::split_lines clamps nextLine <= bufferEnd on trailing bare '\\r' and load_file guards rawLen <= 0 and fd == -1 (proven in Unicorn test_86).",
+          "unicorn_verified": true
+        },
+        {
+          "category": "stability",
+          "title_ru": "Исправлено переключение музыки: устранены утечка треков и повторный запуск",
+          "player_desc_ru": "При смене локации или завершении композиции старая музыкальная дорожка теперь корректно освобождается из памяти, новая композиция не перезапускается повторно после остановки, а формирование пути к музыкальным файлам защищено от переполнения буфера.",
+          "rb_ids": [
+            "RB-155"
+          ],
+          "module": "decomp/sound/SoundTrack.cpp",
+          "va": "0x00499910",
+          "tech_desc_en": "SPHERE_CP1_FIX_RB155: load_music_track bounds Sounds\\Music\\%s.sst via _snprintf(..., 512u) + NUL before g_SoundCurMusicTrack (0x04EEB430), calls stop_and_destroy() on an already-stopped curTrack before replacing it, and clears g_SoundPendingMusicPath[0] after immediate start so tick_music_tracks() does not double-replay on stop/error (proven in Unicorn test_86).",
+          "unicorn_verified": true
+        },
+        {
+          "category": "graphics",
+          "title_ru": "Исправлены траектория частиц боевых заклинаний и защита загрузчика эффектов",
+          "player_desc_ru": "Шлейф частиц атакующих заклинаний теперь ориентируется по реальному направлению полёта снаряда, а не к началу координат мира. Также устранены чтение за пределами таблицы шума и искажения на старте треков эффектов и вылеты при повреждённых индексах в файлах описаний частиц.",
+          "rb_ids": [
+            "RB-158",
+            "RB-159",
+            "RB-160"
+          ],
+          "module": "decomp/fx/ParticleSystem__{Sim,Loader}.cpp, decomp/sound/EffectTrack.cpp",
+          "va": "0x00486710, 0x0042D240, 0x0042D350, 0x0042D4F0, 0x0042DAB0, 0x00487DC0",
+          "tech_desc_en": "SPHERE_CP1_FIX_RB158..RB160: CParticleSystem::update captures spawn posF into originWorldPos on firstUpdate == 1 so PS_DIRECTVELOCITY (attspell1/2.sef) aligns with emitter travel; EffectTrack::interpolate_{vec3,scalar,color,vec3_rand} clamp idx < 0 cleanly to keys[0] without reading randTbl[-1] or negatively extrapolating; CParticleSystem::load_script gates ++childDefs[magChildPsIdx].refCount inside else with childDefs != NULL, resets invalid magChildPsIdx = -1 (guarded in update PS_MAGISCHILDPS), and bounds-checks sibling script array indices (proven in Unicorn test_86).",
+          "unicorn_verified": true
+        }
+      ]
+    },
+    {
+      "channel": "community",
       "version": "1.8.0",
       "date": "2026-12-11",
       "title_ru": "20 исправлений стабильности сети, интерфейса, лавы и 3D-рендера",
