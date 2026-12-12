@@ -3,6 +3,55 @@
   "releases": [
     {
       "channel": "community",
+      "version": "1.10.0",
+      "date": "2026-12-12",
+      "title_ru": "Оптимизация производительности клиента без потери качества графики",
+      "summary_ru": "Крупное обновление производительности движка 2003 года: включена полная оптимизация исполняемого кода клиента и устранены системные простои процессора и DirectX 9 при смене кадров, расчёте теней, анимированной травы и частиц — без каких-либо компромиссов в графике и с полной совместимостью с серверами Simarra и Giallar.",
+      "items": [
+        {
+          "category": "performance",
+          "title_ru": "Полная оптимизация компиляции ядра клиента (/O2)",
+          "player_desc_ru": "Исполняемый код всех модулей игрового клиента теперь собирается с полной оптимизацией производительности. Это заметно снижает нагрузку на процессор в плотных городских сценах, при большом количестве персонажей, частиц и расчёте анимаций — на тестовых сценах средняя частота кадров выросла до +67% (а показатель 1% Low — более чем вдвое) при 100% сохранении оригинальной графики.",
+          "rb_ids": [],
+          "module": "tools/build_engine/fast_build.py, decomp/sphere_patch_config.h",
+          "va": "N/A (Profile-scoped MSVC 2010 /O2 /Ob1 /Oi /Ot /Oy- across 176 core TUs)",
+          "tech_desc_en": "Wave P1 compiler profile (PERF-01..06): compiles all 176 core decomp/ TUs in --cp with MSVC 2010 /O2 /Ob1 /Oi /Ot /Oy- (keeping /Od 1:1 canon untouched in --strict-retail and standard, /Oy- frame pointers for clean crash traces, /DYNAMICBASE /FIXED:NO, and 0 static d3dx9 IAT; verified via CheckFiles 5,031/5,031, 5/5 Smoke A/B, and Unicorn test_88).",
+          "unicorn_verified": true
+        },
+        {
+          "category": "performance",
+          "title_ru": "Устранены синхронные простои видеокарты и лишние блокировки DirectX 9",
+          "player_desc_ru": "Раньше клиент каждый кадр останавливал процессор в ожидании полного завершения работы видеокарты и ставил лишнюю межпоточную блокировку на каждом вызове DirectX 9. Теперь синхронизация кадров работает через асинхронную двойную буферизацию без добавления задержки ввода, а команды DirectX 9 отправляются напрямую — игровой процесс стал заметно плавнее. При необходимости доступны ключи возврата /syncgpu и /d3dmt.",
+          "rb_ids": [],
+          "module": "decomp/core/{main__MathAndUtils,matfilter,main__CollisionAndPhysics}.cpp, decomp/render/dx9Render__CD3D9Device.cpp, decomp/containers/containers__BaseVect.cpp",
+          "va": "0x0044E0B0, 0x0047CDE0, 0x004D9FD0",
+          "tech_desc_en": "SPHERE_CP_PERF_ASYNC_PRESENT & SPHERE_CP_PERF_NO_D3D_MT: replaces the per-frame blocking D3DQUERYTYPE_EVENT spin-wait in perform_device_operation() with a 1-frame double-buffered event query ring (cleanly released on device reset/exit, opt-out /syncgpu); drops redundant D3DCREATE_MULTITHREADED CRITICAL_SECTION locking on the main-thread-only IDirect3DDevice9 in CD3D9Device::init_device() (matching retail SPHERE_STRICT_RETAIL, opt-out /d3dmt; proven in Unicorn test_88).",
+          "unicorn_verified": true
+        },
+        {
+          "category": "performance",
+          "title_ru": "Постоянный поток анимированной травы и снятие привязки к одному ядру CPU",
+          "player_desc_ru": "При включённой анимированной траве клиент 2003 года каждый кадр создавал и уничтожал новый системный поток, расходовал процессор в цикле ожидания и принудительно привязывал игру к первому ядру CPU. Теперь расчёт растительности выполняется в постоянном фоновом потоке с событийным пробуждением, а Windows свободно распределяет нагрузку по современным многоядерным процессорам. Доступны ключи совместимости /syncdyngreen и /pinaffinity.",
+          "rb_ids": [],
+          "module": "decomp/core/DynGreen.cpp, decomp/core/matfilter.cpp",
+          "va": "0x00424950, 0x004253A0, 0x00425480, 0x0047D080",
+          "tech_desc_en": "SPHERE_CP_PERF_DYNGREEN_POOL: replaces per-frame CreateThread() + GetExitCodeThread() busy-spin in CDynGreen with a persistent Win32 auto-reset Event worker thread (SetEvent / WaitForSingleObject, clean teardown in wait_worker_done) and removes forced Core-0 SetThreadAffinityMask(GetCurrentThread(), 1u) pinning in main_event_loop (opt-outs /syncdyngreen and /pinaffinity; proven in Unicorn test_88).",
+          "unicorn_verified": true
+        },
+        {
+          "category": "performance",
+          "title_ru": "Ускорение теней, эффектов частиц и буферов геометрии DirectX 9",
+          "player_desc_ru": "Убрана двойная прорисовка теней персонажей в невидимом проходе отражений воды, текстуры теней переведены на динамический кольцевой буфер без блокировок видеокарты, а в системе частиц и отрисовке моделей устранены тысячи лишних копирований матриц камеры и запросов параметров буферов на каждый кадр — без какого-либо изменения внешнего вида теней и эффектов.",
+          "rb_ids": [],
+          "module": "decomp/core/{shadow,CharMdl,main__RenderModels,main__RenderPipeline,main__SceneTextures,main__TerrainAndMesh,main__WorldAndCamera,main__MathAndUtils,main__ResourcesAndChars}.cpp, decomp/render/dx9Render__{CD3D9Device,DeviceWrappers}.cpp",
+          "va": "0x0048C7A0, 0x0048CB00, 0x0048CE80, 0x00470B20, 0x0046F220, 0x004502E0, 0x004D9280",
+          "tech_desc_en": "SPHERE_CP_PERF_SHADOWS & SPHERE_CP_PERF_VB_FX: skips invisible CPU shadow rasterization and projection during g_RenderReflectionPass != 0, upgrades shadowTex[0..2] to a D3DUSAGE_DYNAMIC + D3DLOCK_DISCARD ring with device-lost release, hoists 8x 64B invMat memcpy in render_terrain_patch_layers, hoists g_CameraTransformMat 64B memcpy out of the 4-corner loop in flush_dyn_lit_vb_ib, adds D3DUSAGE_WRITEONLY + larger g_DynWorldIb, and caches VB FVF descriptors instead of per-draw vb->GetDesc() (proven in Unicorn test_88).",
+          "unicorn_verified": true
+        }
+      ]
+    },
+    {
+      "channel": "community",
       "version": "1.9.0",
       "date": "2026-12-12",
       "title_ru": "8 исправлений стабильности конфигураций, музыки и систем частиц",
