@@ -5,13 +5,17 @@
       "channel": "community",
       "version": "1.10.0",
       "date": "2026-12-12",
-      "title_ru": "Оптимизация производительности клиента без потери качества графики",
-      "summary_ru": "Крупное обновление производительности движка 2003 года: включена полная оптимизация исполняемого кода клиента и устранены системные простои процессора и DirectX 9 при смене кадров, расчёте теней, анимированной травы и частиц — без каких-либо компромиссов в графике и с полной совместимостью с серверами Simarra и Giallar.",
+      "title_ru": "Ускорение клиента и более плавный FPS без потери качества графики",
+      "title_en": "Major client performance boost with original visuals intact",
+      "summary_ru": "Крупное обновление производительности: клиент теперь работает заметно быстрее в городах, на осадах и в сценах со множеством персонажей, травы и эффектов — без каких-либо изменений внешнего вида игры.",
+      "summary_en": "A major performance update: the client now runs noticeably faster and smoother in crowded towns, sieges, and heavy spell scenes without changing how the game looks.",
       "items": [
         {
           "category": "performance",
-          "title_ru": "Полная оптимизация компиляции ядра клиента (/O2)",
-          "player_desc_ru": "Исполняемый код всех модулей игрового клиента теперь собирается с полной оптимизацией производительности. Это заметно снижает нагрузку на процессор в плотных городских сценах, при большом количестве персонажей, частиц и расчёте анимаций — на тестовых сценах средняя частота кадров выросла до +67% (а показатель 1% Low — более чем вдвое) при 100% сохранении оригинальной графики.",
+          "title_ru": "Оптимизация работы игрового клиента",
+          "title_en": "Faster core client execution",
+          "player_desc_ru": "Все модули клиента теперь собираются с полной оптимизацией скорости. Это ощутимо снижает нагрузку на процессор в людных локациях, при расчёте анимаций и спецэффектов — в тестовых сценах средняя частота кадров выросла до +67%, а просадки стали вдвое мягче.",
+          "player_desc_en": "Every client module is now built with full speed optimizations enabled. This cuts processor overhead in busy towns, large character crowds, and spell-heavy fights — raising average frame rates by up to 67% in benchmarks while keeping visuals identical.",
           "rb_ids": [],
           "module": "tools/build_engine/fast_build.py, decomp/sphere_patch_config.h",
           "va": "N/A (Profile-scoped MSVC 2010 /O2 /Ob1 /Oi /Ot /Oy- across 176 core TUs)",
@@ -20,8 +24,10 @@
         },
         {
           "category": "performance",
-          "title_ru": "Устранены синхронные простои видеокарты и лишние блокировки DirectX 9",
-          "player_desc_ru": "Раньше клиент каждый кадр останавливал процессор в ожидании полного завершения работы видеокарты и ставил лишнюю межпоточную блокировку на каждом вызове DirectX 9. Теперь синхронизация кадров работает через асинхронную двойную буферизацию без добавления задержки ввода, а команды DirectX 9 отправляются напрямую — игровой процесс стал заметно плавнее. При необходимости доступны ключи возврата /syncgpu и /d3dmt.",
+          "title_ru": "Устранены простои видеокарты при смене кадров",
+          "title_en": "Removed per-frame GPU stalls and redundant locks",
+          "player_desc_ru": "Раньше клиент на каждом кадре останавливал процессор в ожидании видеокарты и тратил время на лишние блокировки при отрисовке. Теперь кадры готовятся плавно без добавления задержки ввода, что сделало движение камеры и бой ровнее.",
+          "player_desc_en": "Previously the client paused the processor every frame waiting on the graphics card and applied unnecessary locks to rendering calls. Frame submission now runs asynchronously without adding input lag, delivering noticeably smoother motion.",
           "rb_ids": [],
           "module": "decomp/core/{main__MathAndUtils,matfilter,main__CollisionAndPhysics}.cpp, decomp/render/dx9Render__CD3D9Device.cpp, decomp/containers/containers__BaseVect.cpp",
           "va": "0x0044E0B0, 0x0047CDE0, 0x004D9FD0",
@@ -30,8 +36,10 @@
         },
         {
           "category": "performance",
-          "title_ru": "Постоянный поток анимированной травы и снятие привязки к одному ядру CPU",
-          "player_desc_ru": "При включённой анимированной траве клиент 2003 года каждый кадр создавал и уничтожал новый системный поток, расходовал процессор в цикле ожидания и принудительно привязывал игру к первому ядру CPU. Теперь расчёт растительности выполняется в постоянном фоновом потоке с событийным пробуждением, а Windows свободно распределяет нагрузку по современным многоядерным процессорам. Доступны ключи совместимости /syncdyngreen и /pinaffinity.",
+          "title_ru": "Ускорена анимированная трава и снята привязка к одному ядру",
+          "title_en": "Faster animated grass and multi-core CPU support",
+          "player_desc_ru": "При включённой анимированной траве клиент раньше на каждом кадре создавал и закрывал отдельный поток, а также принудительно ограничивал игру одним ядром процессора. Теперь расчёт травы идёт в постоянном фоновом потоке, а Windows свободно распределяет нагрузку между всеми ядрами.",
+          "player_desc_en": "With animated grass enabled, the original client created and destroyed a new worker thread every frame and pinned the entire game to a single processor core. Foliage now updates in a persistent background worker and Windows can schedule the game freely across modern multi-core CPUs.",
           "rb_ids": [],
           "module": "decomp/core/DynGreen.cpp, decomp/core/matfilter.cpp",
           "va": "0x00424950, 0x004253A0, 0x00425480, 0x0047D080",
@@ -40,8 +48,10 @@
         },
         {
           "category": "performance",
-          "title_ru": "Ускорение теней, эффектов частиц и буферов геометрии DirectX 9",
-          "player_desc_ru": "Убрана двойная прорисовка теней персонажей в невидимом проходе отражений воды, текстуры теней переведены на динамический кольцевой буфер без блокировок видеокарты, а в системе частиц и отрисовке моделей устранены тысячи лишних копирований матриц камеры и запросов параметров буферов на каждый кадр — без какого-либо изменения внешнего вида теней и эффектов.",
+          "title_ru": "Более быстрая отрисовка теней, частиц и 3D-моделей",
+          "title_en": "Faster shadows, spell particles, and 3D scene rendering",
+          "player_desc_ru": "Убрана лишняя двойная прорисовка теней персонажей в отражениях воды, обновление теней больше не тормозит видеокарту, а при отрисовке моделей, ландшафта и эффектов частиц устранены тысячи повторных расчётов на каждый кадр — картинка осталась точно такой же.",
+          "player_desc_en": "Removed redundant character shadow drawing during water reflection passes, eliminated GPU stalls when updating shadows, and cut thousands of repeated per-frame calculations across terrain, models, and spell particles — with no change to visual quality.",
           "rb_ids": [],
           "module": "decomp/core/{shadow,CharMdl,main__RenderModels,main__RenderPipeline,main__SceneTextures,main__TerrainAndMesh,main__WorldAndCamera,main__MathAndUtils,main__ResourcesAndChars}.cpp, decomp/render/dx9Render__{CD3D9Device,DeviceWrappers}.cpp",
           "va": "0x0048C7A0, 0x0048CB00, 0x0048CE80, 0x00470B20, 0x0046F220, 0x004502E0, 0x004D9280",
@@ -54,13 +64,17 @@
       "channel": "community",
       "version": "1.9.0",
       "date": "2026-12-12",
-      "title_ru": "8 исправлений стабильности конфигураций, музыки и систем частиц",
-      "summary_ru": "Очередной выпуск исправлений движка 2003 года: защищено чтение файлов настроек и скриптов эффектов от повреждений памяти и утечек дескрипторов, исправлено переключение игровой музыки без утечек и двойного воспроизведения, а шлейфы боевых заклинаний теперь летят по реальной траектории.",
+      "title_ru": "Исправления настроек, игровой музыки и траектории заклинаний",
+      "title_en": "Config stability, music playback, and spell trail fixes",
+      "summary_ru": "Устранены ошибки чтения файлов настроек и эффектов, исправлено переключение музыки между локациями без утечек и двойного запуска, а шлейфы боевых заклинаний теперь летят точно по траектории снаряда.",
+      "summary_en": "Fixed crashes and leaks when reading settings or effect files, stopped background music from leaking or replaying twice on zone changes, and aligned attack spell trails with their actual flight path.",
       "items": [
         {
           "category": "stability",
-          "title_ru": "Защита чтения конфигураций, парсера скриптов и подсчёта контрольных сумм",
-          "player_desc_ru": "Устранены ошибки чтения служебных файлов: сбой чтения конфигурации больше не портит память клиента, в многострочных текстовых значениях не появляются случайные мусорные символы, парсер эффектов корректно обрабатывает отсутствующие файлы и обрывы строк, а при ошибках проверки файлов больше не утекают системные дескрипторы.",
+          "title_ru": "Защита чтения файлов настроек и описаний эффектов",
+          "title_en": "Safer loading of settings and effect files",
+          "player_desc_ru": "Сбой чтения файла настроек больше не повреждает память клиента, в многострочных текстах не появляются лишние символы, а отсутствующие файлы эффектов и ошибки проверки больше не приводят к утечкам ресурсов и вылетам.",
+          "player_desc_en": "A failed settings read no longer corrupts client memory, multi-line text values no longer pick up stray characters, and missing effect files or read errors no longer leak resources or crash the game.",
           "rb_ids": [
             "RB-152",
             "RB-153",
@@ -74,8 +88,10 @@
         },
         {
           "category": "stability",
-          "title_ru": "Исправлено переключение музыки: устранены утечка треков и повторный запуск",
-          "player_desc_ru": "При смене локации или завершении композиции старая музыкальная дорожка теперь корректно освобождается из памяти, новая композиция не перезапускается повторно после остановки, а формирование пути к музыкальным файлам защищено от переполнения буфера.",
+          "title_ru": "Исправлено переключение музыки между локациями",
+          "title_en": "Clean music transitions without leaks or double playback",
+          "player_desc_ru": "При смене локации или завершении трека старая музыкальная дорожка теперь вовремя освобождается из памяти, а новая композиция больше не запускается повторно после остановки.",
+          "player_desc_en": "Finished or replaced music tracks are now released properly when changing zones, and a newly started track no longer replays a second time after stopping.",
           "rb_ids": [
             "RB-155"
           ],
@@ -86,8 +102,10 @@
         },
         {
           "category": "graphics",
-          "title_ru": "Исправлены траектория частиц боевых заклинаний и защита загрузчика эффектов",
-          "player_desc_ru": "Шлейф частиц атакующих заклинаний теперь ориентируется по реальному направлению полёта снаряда, а не к началу координат мира. Также устранены чтение за пределами таблицы шума и искажения на старте треков эффектов и вылеты при повреждённых индексах в файлах описаний частиц.",
+          "title_ru": "Исправлены траектория частиц боевых заклинаний и загрузка эффектов",
+          "title_en": "Fixed combat spell particle trails and effect loading",
+          "player_desc_ru": "Шлейф частиц атакующих заклинаний теперь ориентируется по реальному направлению полёта снаряда, а не в сторону центра мира. Также убраны искажения в начале анимации эффектов и вылеты при ошибках в файлах частиц.",
+          "player_desc_en": "Attack spell particle trails now follow the projectile's actual flight direction instead of pointing toward the world origin. Also fixed startup glitches on animated effects and crashes on malformed particle definitions.",
           "rb_ids": [
             "RB-158",
             "RB-159",
@@ -104,13 +122,17 @@
       "channel": "community",
       "version": "1.8.0",
       "date": "2026-12-11",
-      "title_ru": "20 исправлений стабильности сети, интерфейса, лавы и 3D-рендера",
-      "summary_ru": "Крупный выпуск исправлений движка 2003 года: устранены сетевые вылеты и гонки потоков, ложное получение урона от лавы на суше, ошибки чата, буквы «Ё», сброса клавиш, курсора окна, прозрачности моделей и утечек памяти эффектов.",
+      "title_ru": "Исправления сети, интерфейса, урона от лавы и 3D-графики",
+      "title_en": "Network, UI, lava damage, and 3D rendering fixes",
+      "summary_ru": "Крупный пакет исправлений: устранены сетевые вылеты, ложный урон от лавы на суше, ошибки чата, буквы «Ё», сброса клавиш, курсора окна, прозрачности моделей и утечек эффектов.",
+      "summary_en": "A broad stability and polish update fixing network crashes, false lava damage on dry ground, chat ordering, keybind resets, window cursor lockups, model fading, and effect memory leaks.",
       "items": [
         {
           "category": "network",
-          "title_ru": "Устранены сетевые вылеты, гонки потоков и утечки дескрипторов",
-          "player_desc_ru": "Усилена защита сетевого модуля клиента: игра больше не вылетает при сбоях DNS или нестандартных сетевых пакетах, устранены гонки между потоками отправки и приёма, двойное закрытие сокета при перегрузке и утечка системных потоков проверки связи.",
+          "title_ru": "Устранены сетевые вылеты и сбои при перегрузке соединения",
+          "title_en": "Fixed network crashes and connection overload errors",
+          "player_desc_ru": "Игра больше не вылетает при сбоях подключения или нестандартных сетевых пакетах, исправлена одновременная отправка и приём данных, а также утечки при фоновой проверке связи.",
+          "player_desc_en": "The client no longer crashes on lookup failures or unexpected packets. Also fixed race conditions between sending and receiving data, duplicate socket closing under load, and leaked background connection checks.",
           "rb_ids": [
             "RB-132",
             "RB-133",
@@ -126,8 +148,10 @@
         },
         {
           "category": "ui",
-          "title_ru": "Исправлены перенос текста, буква «Ё», порядок чата, ползунки и курсор окна",
-          "player_desc_ru": "Длинные строки в окнах больше не обрезают следующие абзацы, ширина текста с буквой «Ё» совпадает с отрисовкой, а при переключении фильтров чата сохраняется правильный хронологический порядок сообщений. Также исправлены прокрутка полос с ненулевым минимумом, прозрачность виджетов после растровых шрифтов и залипание игрового курсора на заголовке окна.",
+          "title_ru": "Исправлены перенос текста, буква «Ё», порядок чата, ползунки и курсор",
+          "title_en": "Fixed text wrapping, chat history order, sliders, and window cursor",
+          "player_desc_ru": "Длинные строки в окнах больше не обрезают следующие абзацы, ширина текста с буквой «Ё» совпадает с отрисовкой, а при переключении фильтров чата сохраняется правильный порядок сообщений. Также исправлены ползунки, прозрачность элементов интерфейса и залипание курсора на заголовке окна.",
+          "player_desc_en": "Long lines no longer cut off following paragraphs, Cyrillic letter spacing matches rendering, and switching chat filters now keeps messages in chronological order. Also fixed scrollbars and sliders with non-zero minimums, UI element blending, and the game cursor sticking on the window title bar.",
           "rb_ids": [
             "RB-138",
             "RB-139",
@@ -144,7 +168,9 @@
         {
           "category": "localization",
           "title_ru": "Исправлены сброс клавиш по умолчанию и справка турниров на всех языках",
-          "player_desc_ru": "Кнопка «По умолчанию» в настройках управления теперь корректно восстанавливает все 21 клавишу, включая группу («G») и чат («/»), без дублирования. Справка турнирных NPC теперь открывается не только в русской, но и во всех остальных локализациях клиента.",
+          "title_en": "Fixed default keybind reset and tournament help in all languages",
+          "player_desc_ru": "Кнопка «По умолчанию» в настройках управления теперь корректно восстанавливает все 21 клавишу, включая группу («G») и чат («/»), без дублирования. Справка турнирных NPC теперь открывается во всех локализациях клиента, а не только в русской.",
+          "player_desc_en": "The Defaults button in control settings now properly restores all 21 bindings — including Group (G) and Chat (/) — without duplicates. Tournament NPC help pages now open cleanly in every client language, not just Russian.",
           "rb_ids": [
             "RB-142",
             "RB-145"
@@ -156,8 +182,10 @@
         },
         {
           "category": "stability",
-          "title_ru": "Исправлено ложное горение от лавы на суше, утечка эффектов и парсер конфигураций",
-          "player_desc_ru": "Персонаж больше не получает ложный урон от лавы, стоя на сухой земле высоко над лавовой поверхностью. Устранена утечка памяти при отключённых эффектах, а встроенный парсер конфигураций защищён от повреждения памяти при отсутствии файла или нестандартных переносах строк.",
+          "title_ru": "Исправлено ложное горение от лавы на суше и утечка эффектов",
+          "title_en": "Fixed false lava damage on dry land and effect memory leaks",
+          "player_desc_ru": "Персонаж больше не получает ложный урон от лавы, стоя на сухой земле высоко над лавовой поверхностью. Устранена утечка памяти при отключённых эффектах, а загрузка параметров объектов защищена от сбоев при отсутствии файла или нестандартных переносах строк.",
+          "player_desc_en": "Characters no longer take false lava burn damage while standing on dry ground well above lava. Also fixed a memory leak when visual effects are disabled and hardened object parameter loading against missing files or unusual line endings.",
           "rb_ids": [
             "RB-112",
             "RB-116",
@@ -170,8 +198,10 @@
         },
         {
           "category": "graphics",
-          "title_ru": "Исправлены прозрачность моделей, расчёт подписей над головой и стыки земли",
-          "player_desc_ru": "Плавное исчезновение анимированных объектов окружения снова работает корректно, имена персонажей не скачут и не исчезают при взгляде строго сверху вниз, а на стыках участков земли исключены артефакты освещения от вырожденных нормалей.",
+          "title_ru": "Исправлены прозрачность моделей, подписи над головой и стыки земли",
+          "title_en": "Fixed model fading, overhead nameplates, and terrain lighting",
+          "player_desc_ru": "Плавное исчезновение анимированных объектов окружения снова работает корректно, имена персонажей не скачут и не исчезают при взгляде строго сверху вниз, а на стыках участков земли исключены искажения освещения.",
+          "player_desc_en": "Smooth fade-out on animated world objects works properly again, overhead character names no longer jump or vanish when looking straight down, and terrain tile seams are protected against lighting glitches.",
           "rb_ids": [
             "RB-147",
             "RB-148",
@@ -189,12 +219,16 @@
       "version": "1.7.0",
       "date": "2026-12-10",
       "title_ru": "Надёжный запуск на Windows 10/11, исправления графики и лаунчер v1.5.0",
+      "title_en": "Reliable Windows 10/11 startup, terrain lighting fixes, and Launcher v1.5.0",
       "summary_ru": "Обновление решает проблемы с запуском на чистой Windows 10/11, убирает швы освещения на земле и добавляет диагностику при сбоях старта в лаунчере.",
+      "summary_en": "Fixes startup failures on fresh Windows 10/11 installs, removes visible lighting seams across terrain tiles, and adds startup diagnostics to the launcher.",
       "items": [
         {
           "category": "stability",
           "title_ru": "Запуск на чистой Windows 10/11 без установки дополнительного DirectX",
+          "title_en": "Runs on clean Windows 10/11 without extra DirectX installs",
           "player_desc_ru": "Раньше на новых системах клиент мог вообще не открываться без отдельного пакета DirectX или из-за встроенной защиты Windows. Теперь игра сама подхватывает подходящую библиотеку DirectX из папки клиента, корректно работает с длинными путями к папке и при нехватке системных файлов показывает понятное сообщение на русском.",
+          "player_desc_en": "On fresh Windows systems, the client could fail to start without a separate DirectX runtime or under modern Windows security settings. It now automatically locates a compatible library from the game folder, handles long folder paths, and shows a clear error message if required system files are missing.",
           "rb_ids": [],
           "module": "decomp/render/dx9Render__DXErr.cpp, decomp/_winmain.cpp, decomp/core/Files.cpp, tools/build_engine/fast_build.py",
           "va": "0x0042ECB0, 0x0042EEE0",
@@ -204,7 +238,9 @@
         {
           "category": "graphics",
           "title_ru": "Исправлены швы освещения на ландшафте и запуск графики на ноутбуках",
+          "title_en": "Fixed terrain lighting seams and graphics startup on laptops",
           "player_desc_ru": "На границах участков земли больше не появляются тёмные полосы освещения. Также исправлены ошибки запуска графики на ноутбуках и современных видеодрайверах Windows 11, включая корректное отображение тумана и безопасный переход в оконный режим, если полноэкранный не поддерживается.",
+          "player_desc_en": "Dark lighting bands no longer appear along terrain tile borders. Also fixed graphics startup errors on laptops and modern Windows 11 drivers, restored proper distance fog, and added a safe windowed fallback when exclusive fullscreen is unsupported.",
           "rb_ids": [
             "RB-043",
             "RB-079",
@@ -218,7 +254,9 @@
         {
           "category": "ui",
           "title_ru": "Исправлена потеря букв при переносе длинных текстов",
+          "title_en": "Fixed dropped characters when wrapping long text",
           "player_desc_ru": "В многострочных текстовых окнах при автоматическом переносе строки больше не пропадает по одной букве на стыке строк, а пустые строки в конце текста сохраняются целиком.",
+          "player_desc_en": "Multi-line text windows no longer swallow a character at line breaks during word wrapping, and trailing blank lines are preserved intact.",
           "rb_ids": [
             "RB-053"
           ],
@@ -230,7 +268,9 @@
         {
           "category": "stability",
           "title_ru": "Устранены редкие вылеты при старте игры",
+          "title_en": "Fixed rare startup crashes",
           "player_desc_ru": "Клиент больше не вылетает на запуске, если на ПК отключён звук, игра открывается с правами администратора, активен программный курсор или повреждён путь к папке текстур — в последнем случае выводится понятное предупреждение.",
+          "player_desc_en": "The client no longer crashes on launch when audio is disabled, when run as administrator, when using the software cursor, or when texture folders are missing — showing a clear warning instead.",
           "rb_ids": [
             "RB-081",
             "RB-082",
@@ -245,7 +285,9 @@
         {
           "category": "qol",
           "title_ru": "Обновлённый SphereLauncher v1.5.0 с проверкой запуска",
+          "title_en": "Updated SphereLauncher v1.5.0 with startup checks",
           "player_desc_ru": "Перед стартом лаунчер проверяет совместимость установленных библиотек и права на запись в папку игры. Если клиент закрылся сразу после запуска (например, из-за антивируса или прав администратора), лаунчер покажет точную причину на русском. Также добавлены настройки буфера обмена и прокрутки, кнопка сброса позиции окна и сохранение диагностического отчёта в файл.",
+          "player_desc_en": "Before launching, the launcher verifies required libraries and folder write access. If the game exits immediately (for example due to antivirus or admin permissions), it explains the exact reason. Also adds clipboard and scroll-wheel toggles, a reset window position button, and one-click diagnostic log saving.",
           "rb_ids": [],
           "module": "launcher/{main,ui_theme,game_bridge,preflight_diag,net_updater}.cpp, tools/release_engine/launcher_builder.py",
           "va": "N/A (Native Win32/C++ /MT Launcher v1.5.0)",
@@ -259,12 +301,16 @@
       "version": "1.6.0",
       "date": "2026-12-07",
       "title_ru": "Кириллица в буфере обмена, исправление залипания клавиш и лаунчер v1.4.0",
+      "title_en": "Unicode clipboard, stuck key fixes, and Launcher v1.4.0",
       "summary_ru": "Устранены залипание клавиш при сворачивании, зависания при релоге и проблемы с русским текстом при копировании. Лаунчер научился обновляться сам.",
+      "summary_en": "Fixed stuck movement keys after Alt+Tab, hangs when relogging, and broken Cyrillic copy-paste in chat. The launcher can now update itself.",
       "items": [
         {
           "category": "stability",
           "title_ru": "Клавиши движения больше не залипают после сворачивания игры",
+          "title_en": "Movement keys no longer stick after switching windows",
           "player_desc_ru": "При переключении в другое окно или клике на второй монитор все зажатые клавиши и кнопки мыши теперь автоматически отпускаются — персонаж больше не продолжает бежать сам. Также исправлена обработка дополнительных и мультимедийных клавиш.",
+          "player_desc_en": "Switching to another window or clicking a second monitor now releases all held keys and mouse buttons automatically so your character stops running on their own. Also fixed handling of extra and multimedia keys.",
           "rb_ids": [
             "RB-039",
             "RB-042"
@@ -277,7 +323,9 @@
         {
           "category": "network",
           "title_ru": "Выход и смена персонажа без зависаний",
+          "title_en": "Clean logout and character switching without hangs",
           "player_desc_ru": "Исправлена ошибка при закрытии сетевого соединения, из-за которой клиент мог намертво зависать при релоге или выходе из игры.",
+          "player_desc_en": "Fixed a network shutdown issue that could freeze the client when relogging or exiting the game.",
           "rb_ids": [
             "RB-041"
           ],
@@ -289,7 +337,9 @@
         {
           "category": "ui",
           "title_ru": "Копирование и вставка русского текста в чате и полях ввода",
+          "title_en": "Proper copy-paste in chat and input fields",
           "player_desc_ru": "Русский текст теперь нормально копируется и вставляется по Ctrl+C / Ctrl+V независимо от текущей раскладки клавиатуры — без знаков «????». Вставка заработала и в полях логина, пароля и торговли (копирование пароля запрещено), а вставка в заполненный чат больше не приводит к вылету.",
+          "player_desc_en": "Ctrl+C and Ctrl+V now handle Cyrillic and Unicode text regardless of active keyboard layout instead of turning it into question marks. Pasting also works in login, password, and trade fields (password copying stays blocked), and pasting into a full chat line no longer crashes.",
           "rb_ids": [
             "RB-040"
           ],
@@ -301,7 +351,9 @@
         {
           "category": "ui",
           "title_ru": "Плавная прокрутка для современных мышей и запоминание позиции окна",
+          "title_en": "Smooth wheel scrolling and saved window position",
           "player_desc_ru": "Камера, чат и списки теперь нормально прокручиваются с тачпадов и мышей со свободным колесом. В оконном режиме клиент запоминает положение окна между запусками и сам возвращает его на экран, если второй монитор отключили.",
+          "player_desc_en": "Camera zoom, chat, and lists now scroll reliably with touchpads and free-spinning mouse wheels. In windowed mode, the client remembers its window position across launches and brings itself back on-screen if a second monitor is disconnected.",
           "rb_ids": [],
           "module": "decomp/core/main__LogAndMath.cpp, decomp/core/main__MathAndUtils.cpp, decomp/core/main__ResourcesAndChars.cpp, decomp/core/main__CleanupAndFonts.cpp",
           "va": "0x00462F60, 0x00459EB0, 0x00459660",
@@ -311,7 +363,9 @@
         {
           "category": "ui",
           "title_ru": "SphereLauncher v1.4.0: автообновление и диагностика в один клик",
+          "title_en": "SphereLauncher v1.4.0: self-update and one-click diagnostics",
           "player_desc_ru": "Лаунчер теперь обновляется сам по нажатию одной кнопки с проверкой целостности файла. В главное окно вынесены настройки фильтрации текстур, удержания курсора и отключения звука в фоне, а кнопка «Диагностика» собирает готовый отчёт без паролей и личных данных.",
+          "player_desc_en": "The launcher can now update itself in one click with file integrity verification. Texture filtering, cursor lock, and background mute settings are available in the main window, and the Diagnostics button creates a sanitized report with no personal data.",
           "rb_ids": [],
           "module": "launcher/launcher_defs.h, launcher/game_bridge.h, launcher/game_bridge.cpp, launcher/main.cpp",
           "va": "N/A (native Win32 launcher)",
@@ -325,12 +379,16 @@
       "version": "1.5.0",
       "date": "2026-12-07",
       "title_ru": "Чёткие текстуры земли, приглушение звука в фоне и захват мыши",
+      "title_en": "Sharper ground textures, background mute, and cursor confinement",
       "summary_ru": "Улучшена чёткость ландшафта под углом, добавлено автоматическое приглушение звука при сворачивании и исправлено поведение курсора на нескольких мониторах.",
+      "summary_en": "Sharper terrain at oblique angles, automatic audio muting when tabbed out, and multi-monitor cursor confinement.",
       "items": [
         {
           "category": "graphics",
           "title_ru": "Анизотропная фильтрация текстур до 16x",
+          "title_en": "Anisotropic texture filtering up to 16x",
           "player_desc_ru": "Исправлено размытие земли и дорог под углом при включённом масштабе интерфейса, а уровень фильтрации расширен до 16x. Настройку можно менять прямо в игре в меню «Графика: Наследие» без перезапуска.",
+          "player_desc_en": "Fixed blurry roads and terrain at low camera angles when UI scaling is active, and expanded texture filtering up to 16x. Changes apply live from the in-game graphics menu without restarting.",
           "rb_ids": [],
           "module": "decomp/render/dx9Render__CD3D9Device.cpp, decomp/core/main__MathAndUtils.cpp, decomp/ui/Interface__SphereOptions.cpp",
           "va": "0x004D8540",
@@ -340,7 +398,9 @@
         {
           "category": "ui",
           "title_ru": "Автоматическое приглушение звука при сворачивании",
+          "title_en": "Automatic audio mute in the background",
           "player_desc_ru": "Когда окно игры неактивно, музыка и звуки автоматически стихают, а при возвращении в игру сразу возвращаются к прежней громкости. Опцию «Тихо в фоне» можно отключить в настройках.",
+          "player_desc_en": "Music and sound effects now mute automatically when the game window loses focus and restore immediately when you return. Can be toggled off in settings.",
           "rb_ids": [],
           "module": "decomp/core/main__MathAndUtils.cpp, decomp/core/main__ResourcesAndChars.cpp, decomp/core/main__CleanupAndFonts.cpp, decomp/ui/Interface__SlotCtrl.cpp",
           "va": "0x00462600, 0x00459660, 0x004CA2E0",
@@ -350,7 +410,9 @@
         {
           "category": "ui",
           "title_ru": "Исправление захвата мыши после Alt+Tab и удержание курсора в окне",
+          "title_en": "Fixed mouse capture after Alt+Tab and window cursor lock",
           "player_desc_ru": "После сворачивания игры управление камерой мышью больше не сбивается. Для систем с несколькими мониторами добавлена настройка «Захват мыши», чтобы курсор не улетал на соседний экран.",
+          "player_desc_en": "Mouse camera control no longer breaks after Alt+Tab. Multi-monitor players also get a cursor lock option to keep the pointer inside the game window.",
           "rb_ids": [
             "RB-038"
           ],
@@ -366,12 +428,16 @@
       "version": "1.4.0",
       "date": "2026-12-07",
       "title_ru": "Масштабирование интерфейса для 2K/4K-мониторов и лаунчер v1.3.0",
+      "title_en": "UI scaling for 2K/4K displays and Launcher v1.3.0",
       "summary_ru": "Добавлено увеличение интерфейса и шрифтов до 200% без потери чёткости 3D-картинки, а в лаунчере появился выбор масштаба и проверка актуальности патча.",
+      "summary_en": "Added up to 200% interface and font scaling while keeping the 3D world at native resolution, plus scale controls and update reminders in the launcher.",
       "items": [
         {
           "category": "ui",
           "title_ru": "Масштабирование интерфейса и шрифтов от 100% до 200%",
+          "title_en": "100% to 200% interface and font scaling",
           "player_desc_ru": "На мониторах 2K и 4K больше не приходится щуриться в мелкий чат и инвентарь: 3D-мир рисуется в полном разрешении экрана, а окна, панели, шрифты и курсор увеличиваются отдельно. Настройка «Масштаб UI» доступна в лаунчере и прямо в игре.",
+          "player_desc_en": "No more squinting at tiny chat and inventory panels on 2K or 4K monitors: the 3D world renders at full display resolution while windows, fonts, and the cursor scale cleanly. Available both in the launcher and in-game.",
           "rb_ids": [],
           "module": "decomp/core/main__MathAndUtils.cpp, decomp/ui/Interface__Sprite.cpp, decomp/ui/Interface__Font.cpp, decomp/render/dx9Render__DeviceWrappers.cpp, decomp/vm/Inter__OpF_WindowApi.cpp",
           "va": "0x004CE120, 0x004A4E40, 0x004D8950, 0x004B9650",
@@ -381,7 +447,9 @@
         {
           "category": "ui",
           "title_ru": "SphereLauncher v1.3.0: выбор масштаба и предупреждение об обновлении",
+          "title_en": "SphereLauncher v1.3.0: UI scale selector and update alerts",
           "player_desc_ru": "Масштаб интерфейса теперь можно выбрать прямо в окне лаунчера. Если вышла новая версия патча, лаунчер предупредит перед запуском и предложит обновиться в один клик.",
+          "player_desc_en": "UI scale can now be picked directly in the launcher. When a newer patch is available, the launcher notifies you before launch with a one-click update option.",
           "rb_ids": [],
           "module": "launcher/launcher_defs.h, launcher/game_bridge.cpp, launcher/main.cpp",
           "va": "N/A (native Win32 launcher)",
@@ -395,12 +463,16 @@
       "version": "1.3.1",
       "date": "2026-12-07",
       "title_ru": "Исправление окна дополнительных настроек и лаунчер v1.2.1",
+      "title_en": "Extra graphics dialog fix and Launcher v1.2.1",
       "summary_ru": "Исправлена ошибка при открытии меню дополнительных настроек графики в игре, а в лаунчере исправлено отображение русских букв и добавлена иконка.",
+      "summary_en": "Fixed an error when opening the in-game extra graphics dialog, resolved Cyrillic text encoding in the launcher, and added an application icon.",
       "items": [
         {
           "category": "ui",
           "title_ru": "Исправлено открытие меню «Графика: Наследие» в игре",
+          "title_en": "Fixed opening the in-game Heritage graphics menu",
           "player_desc_ru": "Кнопка «Доп. >>>» в игровых настройках графики больше не выдаёт ошибку загрузки интерфейса — окно с дополнительными параметрами открывается сразу.",
+          "player_desc_en": "Clicking the Extra button inside in-game graphics settings no longer throws a UI loading error and opens the Heritage options panel immediately.",
           "rb_ids": [],
           "module": "decomp/ui/Interface__SphereOptions.cpp",
           "va": "0x004CC260",
@@ -410,7 +482,9 @@
         {
           "category": "ui",
           "title_ru": "SphereLauncher v1.2.1: исправление кириллицы и фирменная иконка",
+          "title_en": "SphereLauncher v1.2.1: Cyrillic text fix and custom icon",
           "player_desc_ru": "Русские надписи в лаунчере теперь всегда отображаются корректно без искажённых символов, а у файла появилась фирменная иконка «Сфера: Наследие».",
+          "player_desc_en": "Russian labels inside the launcher now always render cleanly without garbled text, and the executable ships with the Sphere: Heritage icon.",
           "rb_ids": [],
           "module": "launcher/SphereLauncher.ico, launcher/SphereLauncher.rc, launcher/main.cpp, launcher/game_bridge.cpp",
           "va": "N/A (native Win32 launcher)",
@@ -424,12 +498,16 @@
       "version": "1.3.0",
       "date": "2026-12-07",
       "title_ru": "Настройки патча прямо в игре и выбор разрешения в лаунчере v1.2.0",
+      "title_en": "In-game patch settings and Launcher v1.2.0 resolution picker",
       "summary_ru": "Все настройки графики теперь хранятся в одном файле и синхронизированы между игрой, лаунчером и запуском через GameXP.",
+      "summary_en": "All graphics options now live in one shared config, staying in sync across the in-game menu, the launcher, and GameXP launches.",
       "items": [
         {
           "category": "ui",
           "title_ru": "Встроенное меню «Графика: Наследие» в настройках игры",
+          "title_en": "Built-in Heritage graphics menu inside the game",
           "player_desc_ru": "Режим экрана (Оконный, Без рамки или Полный экран), ограничение FPS, широкий обзор и вертикальную синхронизацию теперь можно менять прямо из игрового меню графики — без ручного редактирования файлов. Лимит FPS и угол обзора применяются сразу, без перезапуска.",
+          "player_desc_en": "Display mode (Windowed, Borderless, Fullscreen), FPS cap, widescreen FOV, and VSync can now be changed right inside the game's graphics settings without editing config files. FPS limits and FOV take effect immediately.",
           "rb_ids": [],
           "module": "decomp/ui/Interface__SphereOptions.cpp, decomp/core/main__CleanupAndFonts.cpp, decomp/core/main__AppInitAndInput.cpp, decomp/core/main__SceneAndLighting.cpp",
           "va": "0x004CB770, 0x004CB930, 0x004CC260",
@@ -439,7 +517,9 @@
         {
           "category": "stability",
           "title_ru": "Корректный перезапуск игры при смене разрешения",
+          "title_en": "Clean restart when changing screen resolution",
           "player_desc_ru": "Раньше смена разрешения в игровом меню не применялась сама, а смена оконного режима сбрасывала авторизацию GameXP. Теперь клиент корректно перезапускается с сохранением текущей сессии.",
+          "player_desc_en": "Changing resolution in the options menu previously failed to apply automatically, and switching display modes could drop your GameXP session. The client now restarts cleanly while keeping your active login.",
           "rb_ids": [
             "RB-037"
           ],
@@ -451,7 +531,9 @@
         {
           "category": "ui",
           "title_ru": "SphereLauncher v1.2.0: выбор разрешения экрана и единые настройки",
+          "title_en": "SphereLauncher v1.2.0: resolution selector and shared settings",
           "player_desc_ru": "В лаунчере появился выбор реального разрешения монитора (включая 2K и 4K) и режим «По рабочему столу». Настройки из лаунчера сразу подхватываются в игре — в том числе при запуске через GameXP.",
+          "player_desc_en": "The launcher now lists your monitor's native resolutions (including 2K and 4K) plus a Desktop Match mode. Settings chosen in the launcher carry over into the game, even when launched via GameXP.",
           "rb_ids": [],
           "module": "launcher/launcher_defs.h, launcher/game_bridge.cpp, launcher/main.cpp",
           "va": "N/A (native Win32 launcher)",
@@ -465,12 +547,16 @@
       "version": "1.2.0",
       "date": "2026-12-06",
       "title_ru": "Ограничение FPS, чёткая картинка на масштабе Windows и лаунчер v1.1.0",
+      "title_en": "FPS limiter, crisp Windows DPI scaling, and Launcher v1.1.0",
       "summary_ru": "Добавлены ограничитель кадров и вертикальная синхронизация, убрано замыливание изображения на экранах с системным масштабированием Windows.",
+      "summary_en": "Added frame rate limiting and VSync, and eliminated blurry stretching on displays using Windows DPI scaling.",
       "items": [
         {
           "category": "performance",
           "title_ru": "Ограничитель кадров (FPS) и вертикальная синхронизация",
+          "title_en": "Frame rate limiter (FPS) and VSync",
           "player_desc_ru": "Оригинальный клиент нагружал видеокарту на максимум даже в меню входа, вызывая лишний нагрев и шум вентиляторов. Теперь частота кадров автоматически подстраивается под монитор или задаётся вручную (60 / 120 / 144 FPS / VSync) без влияния на физику и отклик.",
+          "player_desc_en": "The original client pushed GPUs to 100% even on the login screen, causing unnecessary heat and fan noise. Frame rate now matches your monitor automatically or can be capped (60 / 120 / 144 FPS / VSync) without affecting game physics or responsiveness.",
           "rb_ids": [],
           "module": "decomp/core/main__CleanupAndFonts.cpp, decomp/render/dx9Render__CD3D9Device.cpp, decomp/core/matfilter.cpp",
           "va": "0x0047D080, 0x004D9FD0",
@@ -480,7 +566,9 @@
         {
           "category": "ui",
           "title_ru": "Чёткое изображение при масштабе Windows 125%–200% и отступы в чате",
+          "title_en": "Sharp rendering at 125%–200% Windows scaling and chat margins",
           "player_desc_ru": "На ноутбуках и мониторах с системным масштабированием Windows игра больше не растягивается с мылом и рендерится в родных пикселях экрана. Заодно исправлены отступы текста в строке ввода чата, чтобы буквы не прилипали к рамке.",
+          "player_desc_en": "On laptops and high-DPI monitors with Windows scaling enabled, the game now renders at native screen pixels instead of being stretched blurry. Also fixed chat input margins so typed text no longer hugs the border.",
           "rb_ids": [
             "RB-035"
           ],
@@ -492,7 +580,9 @@
         {
           "category": "ui",
           "title_ru": "Панель настроек графики в SphereLauncher v1.1.0",
+          "title_en": "Graphics settings panel in SphereLauncher v1.1.0",
           "player_desc_ru": "Выбор режима экрана, лимита FPS, широкого обзора и чёткости на масштабе Windows вынесены прямо в окно лаунчера с автоматическим сохранением.",
+          "player_desc_en": "Display mode, FPS cap, widescreen FOV, and high-DPI crispness controls are now available directly in the launcher with automatic saving.",
           "rb_ids": [],
           "module": "launcher/launcher_defs.h, launcher/game_bridge.cpp, launcher/main.cpp",
           "va": "N/A (native Win32 launcher)",
@@ -506,12 +596,16 @@
       "version": "1.1.0",
       "date": "2026-12-06",
       "title_ru": "Широкоформатный обзор, режим без рамок и оптимизация подземелий",
+      "title_en": "Widescreen FOV, borderless mode, and dungeon minimap optimization",
       "summary_ru": "Игра адаптирована под современные мониторы 16:9 и 21:9: камера больше не обрезает обзор, а переключение окон происходит без чёрного экрана.",
+      "summary_en": "Adapted the game for 16:9 and 21:9 monitors: proper horizontal field of view without vertical cropping, and instant Alt+Tab switching.",
       "items": [
         {
           "category": "graphics",
           "title_ru": "Правильный обзор на широких мониторах 16:10, 16:9 и 21:9",
+          "title_en": "Proper widescreen field of view (16:10, 16:9, 21:9)",
           "player_desc_ru": "На широкоформатных экранах старый клиент сильно приближал камеру и срезал верх и низ изображения. Теперь поле зрения расширяется по бокам, а имена персонажей и полоски здоровья отображаются точно на своих местах.",
+          "player_desc_en": "On widescreen monitors, the original client zoomed in and cropped the top and bottom of the view. The camera now expands horizontally while keeping character names and health bars aligned.",
           "rb_ids": [],
           "module": "decomp/core/main__SceneAndLighting.cpp",
           "va": "0x0046BCE0",
@@ -521,7 +615,9 @@
         {
           "category": "ui",
           "title_ru": "Полноэкранный режим без рамок и быстрое сворачивание",
+          "title_en": "Borderless fullscreen and instant Alt+Tab",
           "player_desc_ru": "Переключение между игрой, Discord и браузером по Alt+Tab теперь происходит мгновенно — без чёрного экрана, подвисаний и перезагрузки графики.",
+          "player_desc_en": "Switching between the game, Discord, and your browser with Alt+Tab is now instant — no black screen flashes, freezes, or graphics resets.",
           "rb_ids": [],
           "module": "decomp/core/main__CleanupAndFonts.cpp, decomp/render/dx9Render__CD3D9Device.cpp, decomp/core/matfilter.cpp",
           "va": "0x00459EB0, 0x004D9FD0, 0x0047CDE0",
@@ -531,7 +627,9 @@
         {
           "category": "performance",
           "title_ru": "Более стабильная работа миникарты в подземельях",
+          "title_en": "Faster dungeon minimap rendering",
           "player_desc_ru": "Убрано лишнее пересоздание графического буфера миникарты на каждом кадре, что снизило нагрузку на видеокарту в лабиринтах и катакомбах.",
+          "player_desc_en": "Stopped the dungeon minimap from recreating its render buffer every single frame, reducing GPU overhead in catacombs and labyrinths.",
           "rb_ids": [],
           "module": "decomp/core/main__RenderPipeline.cpp, decomp/containers/containers__BaseVect.cpp, decomp/render/dx9Render__CD3D9Device.cpp, decomp/ui/Interface__MinimapTexture.cpp",
           "va": "0x0047C9C0, 0x004D9D40, 0x004DA660, 0x004C3AA0",
@@ -545,12 +643,16 @@
       "version": "1.0.0",
       "date": "2026-12-06",
       "title_ru": "Первый релиз: стабильность, сеть, освещение и интерфейс",
+      "title_en": "Initial release: stability, networking, lighting, and UI fixes",
       "summary_ru": "Первая публичная версия патча с исправлениями старых ошибок клиента: сетевые вылеты, освещение, спецэффекты, чат и стабильность на Windows 10/11.",
+      "summary_en": "First public release addressing long-standing client bugs across networking, dynamic lighting, spell effects, chat controls, and Windows 10/11 stability.",
       "items": [
         {
           "category": "localization",
           "title_ru": "Исправлены имена NPC с лишними «//» и поиск на русском языке",
+          "title_en": "Cleaned stray // markers from NPC names and fixed text search",
           "player_desc_ru": "Из имён торговцев и жителей пропали технические символы «//», а поиск и обработка русских букв работают без ошибок.",
+          "player_desc_en": "Removed stray // markers from merchant and townsfolk names, and fixed text matching for non-ASCII characters.",
           "rb_ids": [
             "RB-003",
             "RB-029"
@@ -563,7 +665,9 @@
         {
           "category": "network",
           "title_ru": "Устранены сетевые сбои в массовых боях и при переподключении",
+          "title_en": "Fixed network errors in mass battles and reconnects",
           "player_desc_ru": "Исправлена ошибка одновременной обработки пакетов на многоядерных процессорах, из-за которой могли возникать ложные ошибки данных и редкие вылеты, а также некорректный сброс сети при релоге.",
+          "player_desc_en": "Fixed a multi-core packet handling issue that could trigger false data errors and rare crashes in crowded fights, along with improper network cleanup on relog.",
           "rb_ids": [
             "RB-009",
             "RB-022",
@@ -577,7 +681,9 @@
         {
           "category": "performance",
           "title_ru": "Убраны микрофризы в людных местах и утечка памяти при долгой игре",
+          "title_en": "Eliminated town stutters and long-session resource leaks",
           "player_desc_ru": "Клиент больше не засыпает диск повторяющимися предупреждениями об анимациях в городах и на осадах, а фоновая проверка соединения перестала накапливать утечку системных ресурсов за долгие сессии.",
+          "player_desc_en": "The client no longer floods the disk with repeated animation warnings in busy towns and sieges, and background connection checks no longer leak resources over long sessions.",
           "rb_ids": [
             "RB-018",
             "RB-023",
@@ -591,7 +697,9 @@
         {
           "category": "graphics",
           "title_ru": "Исправлено динамическое освещение персонажей и окружения",
+          "title_en": "Fixed dynamic lighting on characters and objects",
           "player_desc_ru": "Персонажи, монстры и объекты теперь правильно подсвечиваются именно теми факелами и заклинаниями, рядом с которыми находятся. Также исправлены ошибки в расчётах поворотов и движения травы.",
+          "player_desc_en": "Characters, monsters, and props are now lit accurately by nearby torches and spells. Also fixed transform math and grass collision glitches.",
           "rb_ids": [
             "RB-007",
             "RB-013",
@@ -605,7 +713,9 @@
         {
           "category": "graphics",
           "title_ru": "Исправлены визуальные эффекты заклинаний и следы боя",
+          "title_en": "Fixed spell glow, timing, and combat blood effects",
           "player_desc_ru": "Восстановлено правильное свечение и случайные паузы у магических эффектов, исправлен пропуск последнего эффекта в списке и некорректное отображение следов крови.",
+          "player_desc_en": "Restored proper glow and randomized timing on magic effects, fixed the last effect in a list being skipped, and corrected combat blood decal rendering.",
           "rb_ids": [
             "RB-016",
             "RB-017",
@@ -621,7 +731,9 @@
         {
           "category": "ui",
           "title_ru": "Исправлены клики по чату и вылеты в списках и подсказках",
+          "title_en": "Fixed chat click bounds and crashes in lists and tooltips",
           "player_desc_ru": "Починено определение границ окна чата при нажатии на ссылки и строки, а пустые списки и всплывающие подсказки больше не приводят к вылету клиента.",
+          "player_desc_en": "Fixed click hit-testing inside the chat window when clicking links or lines, and stopped empty lists and tooltips from crashing the client.",
           "rb_ids": [
             "RB-008",
             "RB-014",
@@ -636,7 +748,9 @@
         {
           "category": "stability",
           "title_ru": "Защита от редких вылетов при чтении файлов и логов на Windows 10/11",
+          "title_en": "Protection against file, log, and crash-report failures on Windows 10/11",
           "player_desc_ru": "Устранены зависания и аварийные закрытия при длинных строках в настройках, обновлении файлов журналов и формировании отчёта о сбое на современных версиях Windows.",
+          "player_desc_en": "Fixed hangs and crashes caused by long configuration lines, log file updates, and crash report generation on modern Windows versions.",
           "rb_ids": [
             "RB-006",
             "RB-012",
@@ -657,12 +771,16 @@
       "version": "0.1.0-wip",
       "date": "2026-12-06",
       "title_ru": "Изолированный канал для будущих обновлений контента",
+      "title_en": "Isolated channel for future content updates",
       "summary_ru": "Отдельная ветка с независимыми версиями для будущего контентного обновления — полностью отделена от клиента для официальных серверов.",
+      "summary_en": "A separate versioned track for future content updates, kept completely apart from the official-server client.",
       "items": [
         {
           "category": "content",
           "title_ru": "Полное разделение профилей",
+          "title_en": "Separate install profiles",
           "player_desc_ru": "Контентный канал полностью отделён от патча для официальных серверов Simarra и Giallar и устанавливается в отдельный профиль, не затрагивая основной клиент.",
+          "player_desc_en": "The content track is kept separate from the official Simarra and Giallar patch and installs into its own profile without touching the main client.",
           "rb_ids": []
         }
       ]
