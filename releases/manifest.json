@@ -2,12 +2,12 @@
   "schema_version": 1,
   "project_id": "sphere-community-patch",
   "brand": "Sphere: Heritage",
-  "generated_at": "2026-12-12T15:28:10Z",
+  "generated_at": "2026-12-14T11:25:42Z",
   "launcher": {
-    "version": "1.5.0",
+    "version": "1.6.0",
     "filename": "SphereLauncher.exe",
-    "size_bytes": 331776,
-    "sha256": "df5e7ed3a5006cc264f415eeb5ea953bb34b2c1aba007969a692903c95289a48",
+    "size_bytes": 357376,
+    "sha256": "612a100ffb754ecd2ac738cd2125bc9d820695189f409b5f500b588589b4e540",
     "urls": [
       "https://github.com/verwendens/sphere-heritage-releases/releases/download/v1.10.0/SphereLauncher.exe",
       "https://sphere-community-patch.web.app/releases/v1.10.0/SphereLauncher.exe"
