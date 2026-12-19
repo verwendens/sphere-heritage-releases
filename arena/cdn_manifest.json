@@ -1,0 +1,113 @@
+{
+  "asset_count": 21,
+  "cache_name": "sphere-arena-assets-v1",
+  "files": {
+    "arena_audio_94c39e8c.json": {
+      "bytes": 27496,
+      "key": "audio_bank_json",
+      "sha256": "94c39e8ce4a14521c90cfb05750c36276e1eecf6c48dde7486cf68646a1c20b8"
+    },
+    "arena_audio_pack_080c0acc.bin": {
+      "bytes": 1380872,
+      "key": "audio_pack_bin",
+      "sha256": "080c0acc54391025cb156ff8cc87374000d975068e72324c9b7f36fa39ff30af"
+    },
+    "arena_chars_atlas_b6912aff.webp": {
+      "bytes": 2720052,
+      "key": "char_atlas_webp",
+      "sha256": "b6912aff7865061d09bf57cc8d1dc38aae704c19373749431900e504f90af2bb"
+    },
+    "arena_chars_ca8e12de.bin": {
+      "bytes": 2047540,
+      "key": "characters_bin",
+      "sha256": "ca8e12deb285e6a824a55903168aa4313651dd9e8d511c00a794718a61c56b82"
+    },
+    "arena_chars_meta_9814f361.json": {
+      "bytes": 2164380,
+      "key": "characters_json",
+      "sha256": "9814f3613533a22652c718c34fe02fa13404ea9a287de885e4da7022e8d3b813"
+    },
+    "arena_collision_57b24f10.json": {
+      "bytes": 1070571,
+      "key": "collision_json",
+      "sha256": "57b24f10a0328451d699dbecfc54725d8422b7384c3e1512f2d6a3ad06a73ff4"
+    },
+    "arena_island_2537f4e9.glb": {
+      "bytes": 3621080,
+      "key": "scene_glb",
+      "sha256": "2537f4e9409665de07c3932733020df02d45d2d36cfe86621c19c80dc71a4c6b"
+    },
+    "arena_ui_fonts_290fd273.webp": {
+      "bytes": 499654,
+      "key": "ui_fonts_atlas_webp",
+      "sha256": "290fd273348c88a78ae04639bb9cc2557b73c9663e3eb32a5515216f2f69a0b6"
+    },
+    "arena_ui_fonts_49d53f25.json": {
+      "bytes": 292285,
+      "key": "ui_fonts_metrics_json",
+      "sha256": "49d53f25faddc5fe1b5dd818385b6bfc49e7b1d8c3a4517350b69cd3d83bb278"
+    },
+    "arena_ui_layouts_1bdb6a55.json": {
+      "bytes": 45096,
+      "key": "ui_layouts_json",
+      "sha256": "1bdb6a55dc7c761a5b500a91b1cab4fd5cee4bfdb33d3bd6e4580e28fe319daa"
+    },
+    "arena_ui_skin_b289d1c7.webp": {
+      "bytes": 1530284,
+      "key": "ui_skin_webp",
+      "sha256": "b289d1c7404bb2b2c7cbca94c20a254800fa59fe69ec0d4f522a7a5023cf7120"
+    },
+    "arena_ui_skin_p1_e4ad85b9.webp": {
+      "bytes": 1434934,
+      "key": "ui_skin_p1_webp",
+      "sha256": "e4ad85b996927d2560d1bb45e0239755746fd779dd0dfb5cf816807e8c012e22"
+    },
+    "arena_ui_strings_43ee170e.json": {
+      "bytes": 31302,
+      "key": "ui_strings_json",
+      "sha256": "43ee170e09b5bf06558d524cc3f3339c9f799323b7a905c22c3b41fd0834a63d"
+    },
+    "arena_ui_templates_866cb23e.json": {
+      "bytes": 473659,
+      "key": "ui_templates_json",
+      "sha256": "866cb23ee20b3725cdbc323d83d6458fcd238d40a02eed33b1250339ad8c961f"
+    },
+    "arena_vfx_75477ba3.json": {
+      "bytes": 958900,
+      "key": "vfx_bundle_json",
+      "sha256": "75477ba3453060bf4fb9870af17c05eac5ccbb4dc42de0aef04282446cd8f667"
+    },
+    "arena_vfx_atlas_1a1b72b3.webp": {
+      "bytes": 646476,
+      "key": "vfx_atlas_webp",
+      "sha256": "1a1b72b3706159e566a857611b4a2116c6aa42b76c16bf7392282ad410641ee6"
+    },
+    "arena_weapons_964b4aee.glb": {
+      "bytes": 1580344,
+      "key": "weapons_glb",
+      "sha256": "964b4aeea9b119096ca648a54136704b6ed8e3f37627264acfc5456e4083a095"
+    },
+    "gamedata_en_cbbcc7ac.json": {
+      "bytes": 1732443,
+      "key": "gamedata_en_json",
+      "sha256": "cbbcc7ac8f4e8d00a4b5b769e842ebdc5cc03d12d12b914eabf98bf5c204e057"
+    },
+    "gamedata_ru_d1f43a66.json": {
+      "bytes": 1962693,
+      "key": "gamedata_ru_json",
+      "sha256": "d1f43a667073c994bcfeadeefcc8d246c54d0cf8147d04c23cc34c20edb1d1a3"
+    },
+    "icons_atlas_3d850268.webp": {
+      "bytes": 219114,
+      "key": "icons_webp",
+      "sha256": "3d850268c51796627579e445894467115552d94d6b0cd73f48a24c2238a20d65"
+    },
+    "icons_map_0880eed4.json": {
+      "bytes": 7767,
+      "key": "icons_map_json",
+      "sha256": "0880eed4c20e5d3880f30125b7db12e1961ce9e51dc69ff49433c907dd68f59f"
+    }
+  },
+  "schema_version": 1,
+  "total_bytes": 24446942
+}

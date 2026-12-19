@@ -1,0 +1,183 @@
+{
+  "asset_count": 35,
+  "cache_name": "sphere-world-map-assets-v2",
+  "files": {
+    "bp_castles_ext_296235fb.webp": {
+      "bytes": 216102,
+      "key": "bp_castles_ext_webp",
+      "sha256": "296235fb1b0304c17e900c0190df4ab678cb53e98d513be65a7de6c1ebd6c54b"
+    },
+    "bp_castles_int_ebe508a6.webp": {
+      "bytes": 497668,
+      "key": "bp_castles_int_webp",
+      "sha256": "ebe508a6ffb3a8c5c108c29c3a903522c4277fed6cbb9f3011fbb51e3ca9f479"
+    },
+    "bp_cemeteries_ext_6bd2eca6.webp": {
+      "bytes": 96694,
+      "key": "bp_cemeteries_ext_webp",
+      "sha256": "6bd2eca639ee36fa716aa76fca4be8a1cd34e17e9df358a36d72711f4178215c"
+    },
+    "bp_cities_ext_ee097cca.webp": {
+      "bytes": 133536,
+      "key": "bp_cities_ext_webp",
+      "sha256": "ee097ccaf45d9bab28841b13f26f0dc961ec914648cc71314585c81b614b2eda"
+    },
+    "bp_cities_tav_7275cb46.webp": {
+      "bytes": 124740,
+      "key": "bp_cities_tav_webp",
+      "sha256": "7275cb4680557b2a19b1fef188e341b57bfc92664979150178df7127ae39b96a"
+    },
+    "bp_dung_1300_666b76b2.webp": {
+      "bytes": 273050,
+      "key": "bp_dung_1300_webp",
+      "sha256": "666b76b2b9119b1b991190ba62f5b082137232e4852fe0472c587ef63fd50347"
+    },
+    "bp_dung_1500_8063fa62.webp": {
+      "bytes": 1590580,
+      "key": "bp_dung_1500_webp",
+      "sha256": "8063fa623b4b5c6da15fc9b140c49ac1a13768479804ff1759c98ca13dbc1c83"
+    },
+    "bp_dung_1700_8a730276.webp": {
+      "bytes": 1655672,
+      "key": "bp_dung_1700_webp",
+      "sha256": "8a730276d3739cd4d1261915331deeefaa5d2876ec2bf9050869dfc5756e3d09"
+    },
+    "bp_world_arch_d9caa179.webp": {
+      "bytes": 2031268,
+      "key": "bp_world_arch_webp",
+      "sha256": "d9caa179cb188640ba2a37057a182437d947e1edd15ffc84b96e57d014723d56"
+    },
+    "catalog_en_da986f8c.json": {
+      "bytes": 412774,
+      "key": "catalog_en_json",
+      "sha256": "da986f8cc67a510fb9f824037e3f40f8a88d37649a3faf6cf68cbdd2a5a8111a"
+    },
+    "catalog_ru_1dc297e8.json": {
+      "bytes": 453134,
+      "key": "catalog_ru_json",
+      "sha256": "1dc297e856d5cff04d86199ea447cd55e40c83e2de71cd01f5e513b3849d8dce"
+    },
+    "layer_dungeon_1100_e7e614a7.json": {
+      "bytes": 82564,
+      "key": "layer_dungeon_1100_json",
+      "sha256": "e7e614a7bce594e8543cc2a45e7caaf4bab8eee2d04be573bf2dcee92078b7c5"
+    },
+    "layer_dungeon_1300_c57e949e.json": {
+      "bytes": 38081,
+      "key": "layer_dungeon_1300_json",
+      "sha256": "c57e949e89f32953935809e9a5a482f85d1e9c280d33cebcda7b16659cde0854"
+    },
+    "layer_dungeon_1500_dbf87769.json": {
+      "bytes": 179132,
+      "key": "layer_dungeon_1500_json",
+      "sha256": "dbf877692219475ee00765ce56e81247fc0be4125fa5aab304f4a98c9043ee2c"
+    },
+    "layer_dungeon_1700_4689a878.json": {
+      "bytes": 148377,
+      "key": "layer_dungeon_1700_json",
+      "sha256": "4689a8782371ee5edfb83698bcbf141a43d2118065b3348007d7c2839f479c22"
+    },
+    "layer_world_b36aaa24.json": {
+      "bytes": 1411375,
+      "key": "layer_world_json",
+      "sha256": "b36aaa2477db2ebf4282391a0bdc87f9bad8aa96ec749a651b6cff3f213b8b74"
+    },
+    "map_icons_98e089a1.webp": {
+      "bytes": 296070,
+      "key": "map_icons_webp",
+      "sha256": "98e089a1f66a595106ef826329da5829c7f77e8ac0f81e91ff434b37ccb2f272"
+    },
+    "world_atlas_a889596d.webp": {
+      "bytes": 1116614,
+      "key": "world_atlas_webp",
+      "sha256": "a889596dc934aaef935d4fd14b88077bf911ad6d4e1bc5e4a37e02159dce3c6e"
+    },
+    "world_hd_r0_c0_f5ddd642.webp": {
+      "bytes": 144900,
+      "key": "world_hd_r0_c0_webp",
+      "sha256": "f5ddd642d3e80997e0921b4c18771f0cad5d7d9cc9c1d43208ae1fe8fc2fdd41"
+    },
+    "world_hd_r0_c1_3abd9c94.webp": {
+      "bytes": 226818,
+      "key": "world_hd_r0_c1_webp",
+      "sha256": "3abd9c9490563e425767bfdb3ece9a0d80c6aa6158cd449dab616740613b0c98"
+    },
+    "world_hd_r0_c2_486e57c9.webp": {
+      "bytes": 251526,
+      "key": "world_hd_r0_c2_webp",
+      "sha256": "486e57c9409a0d662bfcc5beec3ba70b40a7b2632442cc0c830827b0fb869812"
+    },
+    "world_hd_r0_c3_4849609c.webp": {
+      "bytes": 294352,
+      "key": "world_hd_r0_c3_webp",
+      "sha256": "4849609c460988439de3af4010a77bd66713dacd6838c4460c246cda9cab24ce"
+    },
+    "world_hd_r1_c0_a82c2600.webp": {
+      "bytes": 325678,
+      "key": "world_hd_r1_c0_webp",
+      "sha256": "a82c260069dda181f109e3ffde4081d116e6ac05091469532cf93e8726274160"
+    },
+    "world_hd_r1_c1_81e818e0.webp": {
+      "bytes": 300290,
+      "key": "world_hd_r1_c1_webp",
+      "sha256": "81e818e038813f8c41aae0fe548c1864eeee9a43b2199d9b0f28de6d52e3e217"
+    },
+    "world_hd_r1_c2_b19fed22.webp": {
+      "bytes": 322640,
+      "key": "world_hd_r1_c2_webp",
+      "sha256": "b19fed22a26cb44aca0af4a542ced8198025e10399627c45219b521244bf8408"
+    },
+    "world_hd_r1_c3_f7d4b63f.webp": {
+      "bytes": 289926,
+      "key": "world_hd_r1_c3_webp",
+      "sha256": "f7d4b63f2bfe3565b435696ac5b8c6cfb9bd01069e0e697845668fcd23354c76"
+    },
+    "world_hd_r2_c0_1e927104.webp": {
+      "bytes": 360250,
+      "key": "world_hd_r2_c0_webp",
+      "sha256": "1e9271049346182593cf4410943c4be02fdf62bae96fd6fe0ee522e0e00e1d9e"
+    },
+    "world_hd_r2_c1_84e90c58.webp": {
+      "bytes": 291862,
+      "key": "world_hd_r2_c1_webp",
+      "sha256": "84e90c581cfff9282a3a48facd6c18e10f277385e02c3882b8e83bff90aee92c"
+    },
+    "world_hd_r2_c2_9afb1c84.webp": {
+      "bytes": 247098,
+      "key": "world_hd_r2_c2_webp",
+      "sha256": "9afb1c8499fc4cc4d267dd1f0600d3ea67c815563c8c7ab3fba61c42f80db569"
+    },
+    "world_hd_r2_c3_26aa5932.webp": {
+      "bytes": 274994,
+      "key": "world_hd_r2_c3_webp",
+      "sha256": "26aa59324e196bcab175cfdbacd3abdebd5bf41157cb22f3bbc7aa1e0c1a4beb"
+    },
+    "world_hd_r3_c0_1e90dcac.webp": {
+      "bytes": 120762,
+      "key": "world_hd_r3_c0_webp",
+      "sha256": "1e90dcaceded86fb9b6a54f0ce2d2849e88d28f3c67251325b6b928479d85831"
+    },
+    "world_hd_r3_c1_552085f7.webp": {
+      "bytes": 17664,
+      "key": "world_hd_r3_c1_webp",
+      "sha256": "552085f7a547a9bcd32e4e2ef85cdc379e3d1567c9bfe5f089eef93c2c5fa8b5"
+    },
+    "world_hd_r3_c2_135c6893.webp": {
+      "bytes": 292958,
+      "key": "world_hd_r3_c2_webp",
+      "sha256": "135c689318068edee50cbb3439c8ca4d883087ed421a6d66cce8134957bfc8eb"
+    },
+    "world_hd_r3_c3_99e7a4b5.webp": {
+      "bytes": 233240,
+      "key": "world_hd_r3_c3_webp",
+      "sha256": "99e7a4b5419894b741bd329d7a9f7b2e6b0d0eb9a687e43c8aee25790b73a50b"
+    },
+    "world_landmask_39ffd62b.webp": {
+      "bytes": 3648,
+      "key": "world_landmask_webp",
+      "sha256": "39ffd62bfeb01355a6a6abb2397d5910b17eb8111dcbf8ce7ff15567471eb808"
+    }
+  },
+  "schema_version": 2,
+  "total_bytes": 14756037
+}
