@@ -1,0 +1,30 @@
+{
+  "asset_count": 4,
+  "assets": {
+    "archive_en_97667635.json": {
+      "bytes": 17575,
+      "sha256": "97667635b8675dc4cd116a8991785ec084bb1b2825e5e6aa66818010f0d9439d"
+    },
+    "archive_ru_d22e2f1b.json": {
+      "bytes": 32643,
+      "sha256": "d22e2f1b8d1bbc9d3d2defb7202d7d37fec5ae73c32a62b7213f1278da17ccac"
+    },
+    "index.json": {
+      "bytes": 194,
+      "sha256": "795b7ab552a8c6e6802f07bd0c935d892360ff971d678f9a1b2f0ea9aa4bbada"
+    },
+    "launcher_standard_02edbc29.json": {
+      "bytes": 51615,
+      "sha256": "02edbc29c0fbf402baa2f05f490a821ea53e8786137572d5768a31066950fb77"
+    }
+  },
+  "count": 11,
+  "files": {
+    "en": "archive_en_97667635.json",
+    "launcher_standard": "launcher_standard_02edbc29.json",
+    "ru": "archive_ru_d22e2f1b.json"
+  },
+  "latest_version": "2026.12.26",
+  "schema_version": 1,
+  "total_bytes": 102027
+}
