@@ -1,0 +1,30 @@
+{
+  "asset_count": 4,
+  "assets": {
+    "archive_en_79ef8284.json": {
+      "bytes": 28706,
+      "sha256": "79ef8284227a8142dc0e8465ecbe45867f66d4ed5941b84a4b727fdd33fbae24"
+    },
+    "archive_ru_86f0a8b1.json": {
+      "bytes": 54282,
+      "sha256": "86f0a8b14a2e13ae754d39b91b9f808139d2dbc889664aa57ac26263c22b5ef2"
+    },
+    "index.json": {
+      "bytes": 194,
+      "sha256": "7ba803f4a6b1d5a07a79017cb69792481a3da14e08fc72013b24865b3ffc2b68"
+    },
+    "launcher_standard_bb26d2a1.json": {
+      "bytes": 85147,
+      "sha256": "bb26d2a11e421881c18817a1e7a7f76ce54909a1cb05c97f904a98dbec943df0"
+    }
+  },
+  "count": 17,
+  "files": {
+    "en": "archive_en_79ef8284.json",
+    "launcher_standard": "launcher_standard_bb26d2a1.json",
+    "ru": "archive_ru_86f0a8b1.json"
+  },
+  "latest_version": "2027.01.01",
+  "schema_version": 1,
+  "total_bytes": 168329
+}

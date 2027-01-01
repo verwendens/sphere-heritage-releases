@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "count": 17,
+  "files": {
+    "ru": "archive_ru_86f0a8b1.json",
+    "en": "archive_en_79ef8284.json",
+    "launcher_standard": "launcher_standard_bb26d2a1.json"
+  }
+}
